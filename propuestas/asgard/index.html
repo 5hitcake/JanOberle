@@ -188,6 +188,20 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .insta .handle { display: inline-block; font-size: 24px; font-weight: 600; color: var(--gold); text-decoration: none; margin-bottom: 8px; }
 .insta .scan { font-size: 16px; color: var(--muted); margin: 12px 0 0; }
 @media (max-width: 760px) { .insta .qr, .insta .scan { display: none; } .insta { text-align: center; justify-content: center; } }
+.zoomable { cursor: zoom-in; }
+#lb { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; background: rgba(8,5,3,.97); backdrop-filter: blur(6px); padding: 56px 16px 70px; }
+#lb.open { display: flex; animation: lbIn .25s ease; }
+@keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+#lb figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+#lb img { max-width: min(1200px, 100%); max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); width: auto; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.7); border: 1px solid rgba(232,181,82,.35); animation: lbZoom .3s cubic-bezier(.2,.7,.2,1); }
+@keyframes lbZoom { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+#lb figcaption { color: var(--soft); font-size: 17px; text-align: center; max-width: 70ch; }
+#lb button { position: absolute; background: rgba(18,12,8,.75); color: var(--fg); border: 1px solid var(--line); border-radius: 50%; width: 46px; height: 46px; font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+#lb button:hover { border-color: var(--gold); color: var(--gold); }
+#lb .x { top: 12px; right: 12px; }
+#lb .pv { left: 12px; top: 50%; transform: translateY(-50%); }
+#lb .nx { right: 12px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 600px) { #lb .pv, #lb .nx { top: auto; bottom: 14px; transform: none; } #lb .pv { left: calc(50% - 56px); } #lb .nx { right: calc(50% - 56px); } }
 .card.artes { grid-template-columns: minmax(0,280px) minmax(0,1fr); gap: 26px; align-items: center; }
 @media (max-width: 700px) { .card.artes { grid-template-columns: minmax(0,1fr); } }
 .artes-img { width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(232,181,82,.4); box-shadow: 0 12px 30px rgba(0,0,0,.45); display: block; }
@@ -417,6 +431,29 @@ html.js .bf.in { opacity: 1; filter: none; transform: none; }
   all.forEach((n) => (io ? io.observe(n) : n.classList.add("in")));
   /* Magic Card Spotlight */
   document.querySelectorAll(".ex, .pr, .ev").forEach((c) => c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }));
+})();
+</script>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden><button class="x" type="button" aria-label="Cerrar">✕</button><button class="pv" type="button" aria-label="Anterior">‹</button><button class="nx" type="button" aria-label="Siguiente">›</button><figure><img alt=""><figcaption></figcaption></figure></div>
+<script>
+/* Lightbox: Bilder per Klick vergrößern */
+(() => {
+  const lb = document.getElementById("lb"), big = lb.querySelector("img"), cap = lb.querySelector("figcaption");
+  const imgs = [...document.querySelectorAll("section img:not(.qr)")]; let i = 0, last = null;
+  const show = (n) => { i = (n + imgs.length) % imgs.length; const im = imgs[i]; big.src = im.currentSrc || im.src; big.alt = im.alt; cap.textContent = im.alt; big.style.animation = "none"; void big.offsetWidth; big.style.animation = ""; };
+  const open = (n) => { last = document.activeElement; show(n); lb.hidden = false; lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.querySelector(".x").focus(); };
+  const close = () => { lb.classList.remove("open"); lb.hidden = true; document.body.style.overflow = ""; if (last) last.focus(); };
+  imgs.forEach((im, n) => { im.classList.add("zoomable"); im.tabIndex = 0; im.setAttribute("role", "button");
+    im.addEventListener("click", () => open(n)); im.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(n); } }); });
+  lb.querySelector(".x").addEventListener("click", close);
+  lb.querySelector(".pv").addEventListener("click", (e) => { e.stopPropagation(); show(i - 1); });
+  lb.querySelector(".nx").addEventListener("click", (e) => { e.stopPropagation(); show(i + 1); });
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.tagName === "FIGURE") close(); });
+  addEventListener("keydown", (e) => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
+  let sx = null; lb.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+  lb.addEventListener("touchend", (e) => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(i + (d < 0 ? 1 : -1)); sx = null; });
+  const L = document.documentElement.lang;
+  if (L.startsWith("en")) { lb.setAttribute("aria-label", "Enlarged image"); lb.querySelector(".x").setAttribute("aria-label", "Close"); lb.querySelector(".pv").setAttribute("aria-label", "Previous"); lb.querySelector(".nx").setAttribute("aria-label", "Next"); }
+  if (L.startsWith("pt")) { lb.setAttribute("aria-label", "Imagem ampliada"); lb.querySelector(".x").setAttribute("aria-label", "Fechar"); lb.querySelector(".pv").setAttribute("aria-label", "Anterior"); lb.querySelector(".nx").setAttribute("aria-label", "Próxima"); }
 })();
 </script>
 </body>
