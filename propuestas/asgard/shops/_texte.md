@@ -8,3 +8,10 @@ IG: ? (auf Schild nur "Zaid Herbal" lesbar)
 Bild: shops/zaid.webp (WLAN-Passwort unkenntlich gemacht)
 Productor naturales hechos de manera  artesanales. con hierbas, aceites y mantecas vegetales. Productos  Medicinales, de higiene personal y mucho más. "La revolución natural de lo ancestral".
 
+## Arte Talizman
+IG: ?
+Bild: shops/arte-talizman.webp
+ARTE Talizman
+Pinturas que capturan la esencia Nórdica.
+Transformó el lienzo en Portales hacia un Reino, donde personajes Mitológicos tejen lazos entre lo humano y lo Divino...
+
