@@ -163,6 +163,17 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (prefers-reduced-motion: reduce) { .btn.shine::after { display: none; } }
 @media (min-width: 901px) { .exp { grid-template-columns: repeat(4, minmax(0,1fr)) !important; } }
 .thor-img.poster-img { aspect-ratio: auto; object-fit: contain; }
+.stores { display: grid; gap: 22px; margin-top: 8px; }
+.store { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg-2); }
+.store:nth-child(even) { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); }
+.store:nth-child(even) img { order: 2; }
+.store img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
+.store > div { padding: clamp(22px,3vw,36px); display: grid; gap: 10px; align-content: center; }
+.store h3 { font-size: clamp(24px,3vw,32px); margin: 0; }
+.store p { margin: 0; color: var(--soft); }
+.store q { display: block; font-style: italic; color: var(--gold); quotes: "«" "»"; }
+.store .ig { color: var(--gold); text-decoration: none; font-weight: 600; }
+@media (max-width: 760px) { .store, .store:nth-child(even) { grid-template-columns: minmax(0,1fr); } .store:nth-child(even) img { order: 0; } .store img { height: auto; aspect-ratio: 4/3; min-height: 0; } }
 .card.artes { grid-template-columns: minmax(0,280px) minmax(0,1fr); gap: 26px; align-items: center; }
 @media (max-width: 700px) { .card.artes { grid-template-columns: minmax(0,1fr); } }
 .artes-img { width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(232,181,82,.4); box-shadow: 0 12px 30px rgba(0,0,0,.45); display: block; }
@@ -186,7 +197,7 @@ html.js .bf.in { opacity: 1; filter: none; transform: none; }
   <div class="wrap">
     <a class="logo" href="#top"><i>ᚨ</i>ASGARD</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">MENÚ</button>
-    <nav class="links" id="links"><a href="#experiencias">Experiencias</a><a href="#tienda">Tienda</a><a href="#juego">Juego</a><a href="#celebraciones">Celebraciones</a><a href="#eventos">Eventos</a><a href="#visita">Visitanos</a><a class="btn" href="#visita">Cómo llegar</a></nav>
+    <nav class="links" id="links"><a href="#experiencias">Experiencias</a><a href="#tienda">Tienda</a><a href="#artesanos">Artesanos</a><a href="#juego">Juego</a><a href="#celebraciones">Celebraciones</a><a href="#eventos">Eventos</a><a href="#visita">Visitanos</a><a class="btn" href="#visita">Cómo llegar</a></nav>
   </div>
 </header>
 <section class="hero pre" id="top">
@@ -221,6 +232,16 @@ html.js .bf.in { opacity: 1; filter: none; transform: none; }
     <div class="head"><div><div class="kicker">Tienda</div><h2>Tradición · Artesanía · Espiritualidad</h2></div><p>Regalá algo que tenga una historia para contar.</p></div>
     <div class="shop"><figure class="pr"><img src="tienda/pirita.webp" alt="Pirita" loading="lazy" width="710" height="710"><figcaption><b>Pirita</b><span>Piedras y cristales</span></figcaption></figure><figure class="pr"><img src="tienda/cristales.webp" alt="Cristales de la Tierra" loading="lazy" width="710" height="710"><figcaption><b>Cristales de la Tierra</b><span>Para regalar o regalarte</span></figcaption></figure><figure class="pr"><img src="tienda/vegvisir.webp" alt="Vegvísir" loading="lazy" width="710" height="710"><figcaption><b>Vegvísir</b><span>Arte nórdico en madera y metal</span></figcaption></figure><figure class="pr"><img src="tienda/valknut.webp" alt="Valknut e Yggdrasil" loading="lazy" width="710" height="710"><figcaption><b>Valknut e Yggdrasil</b><span>Piezas con simbología nórdica</span></figcaption></figure><figure class="pr"><img src="tienda/escudo.webp" alt="Escudos vikingos" loading="lazy" width="710" height="710"><figcaption><b>Escudos vikingos</b><span>Decoración nórdica</span></figcaption></figure><figure class="pr"><img src="tienda/artesanias.webp" alt="Artesanías" loading="lazy" width="710" height="710"><figcaption><b>Artesanías</b><span>Carteras, gorros y cinturones artesanales</span></figcaption></figure></div>
     <div class="buy"><h3>Elegí cómo comprar</h3><ul><li>Compra presencial en Asgard</li><li>Reservas y pedidos por WhatsApp</li><li>Regalos personalizados y combos especiales</li><li>Consultá por envíos a domicilio</li></ul><a class="btn" href="https://wa.me/5491167093542?text=Hola%20Asgard!%20Quiero%20consultar%20por%20un%20producto." target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+  </div>
+</section>
+<section class="block" id="artesanos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker">Los artesanos de Asgard</div><h2>Nuestros puestos</h2></div><p>Bajo el mismo techo conviven artesanos y emprendedores que comparten el espíritu de Asgard. Conocelos.</p></div>
+    <div class="stores">
+      <article class="store"><img src="shops/cristales-de-la-tierra.webp" alt="Puesto de Cristales de la Tierra: geodas de amatista, cuarzos, lámparas de sal y piedras con sus nombres" loading="lazy" width="1400" height="1050"><div><div class="kicker">Piedras y cristales</div><h3>Cristales de la Tierra</h3><p>En Cristales de la Tierra podés conseguir desde piedras y cristales hasta todo lo necesario para hacer terapias y decorar tu ambiente.</p><p>También hay cristales que trabajan tu espacio: desde energizar hasta transmutar las vibraciones en el lugar que necesites.</p><a class="ig" href="https://instagram.com/cristales.de.la.tierra" target="_blank" rel="noopener">@cristales.de.la.tierra</a></div></article>
+      <article class="store"><img src="shops/zaid.webp" alt="Puesto de Zaid Cosmética Natural: jabones, aceites, cremas y sales hechos a mano" loading="lazy" width="1400" height="1050"><div><div class="kicker">Cosmética natural</div><h3>Zaid Cosmética Natural</h3><p>Productos naturales hechos de manera artesanal, con hierbas, aceites y mantecas vegetales. Productos medicinales, de higiene personal y mucho más.</p><q>La revolución natural de lo ancestral</q></div></article>
+      <article class="store"><img src="shops/arte-talizman.webp" alt="Rincón de Arte Talizman: pinturas de personajes mitológicos nórdicos, tapices y amuletos" loading="lazy" width="1600" height="959"><div><div class="kicker">Arte nórdico</div><h3>Arte Talizman</h3><p>Pinturas que capturan la esencia nórdica.</p><p>Transformo el lienzo en portales hacia un reino donde personajes mitológicos tejen lazos entre lo humano y lo divino…</p></div></article>
+    </div>
   </div>
 </section>
 <section class="block" id="juego" style="padding-top:0">
@@ -357,7 +378,7 @@ html.js .bf.in { opacity: 1; filter: none; transform: none; }
   watch.observe(hero, { attributes: true, attributeFilter: ["class"] });
   if (!hero.classList.contains("pre")) scramble(h1, 1500);
   /* Blur Fade + Scramble der Überschriften beim Scrollen */
-  const targets = document.querySelectorAll(".ex, .pr, .ev, .thor, .feast, .game, .buy, .visit .card, .skal");
+  const targets = document.querySelectorAll(".ex, .pr, .ev, .store, .thor, .feast, .game, .buy, .visit .card, .skal");
   targets.forEach((n) => n.classList.add("bf"));
   const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const t = e.target;
       if (t.tagName === "H2") scramble(t); else t.classList.add("in"); io.unobserve(t); }), { threshold: .15 }) : null;
