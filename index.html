@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Asgard · El legado de Odín · San Telmo</title>
+<meta name="description" content="Asgard · El legado de Odín: espacio temático germano-nórdico en San Telmo, Buenos Aires. Runas, hidromiel, cerveza artesanal, artesanos y celebraciones vikingas. Humberto 1° 475.">
+<link rel="canonical" href="https://ellegadodeodin.com/">
+<link rel="alternate" hreflang="es" href="https://ellegadodeodin.com/">
+<link rel="alternate" hreflang="en" href="https://ellegadodeodin.com/?lang=en">
+<link rel="alternate" hreflang="pt" href="https://ellegadodeodin.com/?lang=pt">
+<link rel="alternate" hreflang="x-default" href="https://ellegadodeodin.com/">
+<meta property="og:title" content="Asgard · El legado de Odín">
+<meta property="og:description" content="Runas, hidromiel, amuletos y la experiencia vikinga en San Telmo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ellegadodeodin.com/">
+<meta property="og:image" content="https://ellegadodeodin.com/og.jpg">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c4161c' stroke='%234a3320' stroke-width='4'/%3E%3Cpath d='M32 32V2A30 30 0 0 1 62 32ZM32 32v30A30 30 0 0 1 2 32Z' fill='%23e8b552'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%238f949a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+Runic&display=swap">
+<style>
+/* Asgard: Escudos-Intro (Schildwall schließt sich, öffnet sich), Aurora-Himmel als Dauer-Hintergrund im Hero.
+   Experiencias (Runas, Hidromiel, Amuletos …), Celebraciones, Eventos (Völva, Equinoccio, Taller), Artesanos, Visitanos con estado en vivo. */
+:root { --bg: #120c08; --bg-2: #1b130c; --bg-3: #241910; --line: rgba(243,226,181,.15); --fg: #f3e2b5; --soft: #e3d4b4; --muted: #a8987a;
+  --gold: #e8b552; --red: #c4161c; --blue: #1f3b73; --green: #2a5a2e; --aur: #3ce6aa;
+  --f-display: "Cinzel", Georgia, serif; --f-body: "Cormorant Garamond", Georgia, serif; --f-rune: "Noto Sans Runic", serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 500 19px/1.55 var(--f-body); overflow-x: hidden; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 700; text-wrap: balance; letter-spacing: .03em; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: 20px; }
+.kicker { font: 700 12px/1.2 var(--f-display); letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+ header.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 900 22px/1 var(--f-display); letter-spacing: .1em; }
+.logo i { font: 400 26px var(--f-rune); color: var(--gold); font-style: normal; }
+nav.links { display: flex; align-items: center; gap: 22px; }
+nav.links a { text-decoration: none; font: 600 15px var(--f-display); letter-spacing: .06em; color: var(--muted); }
+nav.links a:hover { color: var(--fg); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 700 14px/1 var(--f-display); letter-spacing: .08em; padding: 15px 22px; border-radius: 4px; background: var(--gold); color: #1a110a; border: 2px solid var(--gold); text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 0 26px rgba(232,181,82,.35); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: rgba(243,226,181,.4); }
+.btn.ghost:hover { border-color: var(--fg); }
+nav.links a.btn { color: #1a110a; padding: 10px 14px; font-size: 13px; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-left: auto; margin-right: 4px; flex: none; }
+.lang a { font: 700 12px var(--f-display); letter-spacing: .1em; padding: 8px 10px; color: var(--muted); text-decoration: none; }
+.lang a.on { background: var(--gold); color: #120c08; }
+nav.links a { white-space: nowrap; }
+@media (max-width: 420px) { .lang a { padding: 7px 7px; font-size: 11px; } .logo { font-size: 18px !important; } .menu-btn { padding: 7px 10px; } header.nav .wrap { gap: 8px; } }
+@media (min-width: 861px) and (max-width: 1180px) { nav.links .btn { display: none; } }
+@media (min-width: 861px) { .lang { order: 3; margin: 0 0 0 4px; } nav.links { order: 2; margin-left: auto; } }
+.menu-btn { display: none; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 4px; padding: 8px 14px; font: 700 12px var(--f-display); letter-spacing: .1em; }
+@media (max-width: 860px) {
+  .menu-btn { display: inline-flex; }
+  nav.links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 6px 20px 18px; }
+  nav.links a { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  nav.links a.btn { margin-top: 14px; border-bottom: 0; }
+  nav.links:not(.open) { display: none; }
+}
+.hero { position: relative; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #050912 0%, #0b1220 45%, #120c08 100%); }
+.aurora { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: 0; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(18,12,8,.95)); }
+.ridge { position: absolute; left: 0; right: 0; bottom: 0; z-index: 0; width: 100%; height: 22%; pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; padding-block: clamp(90px, 13vw, 150px) clamp(70px, 10vw, 120px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.runes { font: 400 clamp(18px, 2.4vw, 26px) var(--f-rune); letter-spacing: .5em; color: rgba(232,181,82,.7); }
+.hero h1 { font-size: clamp(64px, 13vw, 170px); font-weight: 900; line-height: .9; letter-spacing: .06em; text-shadow: 0 0 40px rgba(232,181,82,.25), 0 4px 30px rgba(0,0,0,.7); }
+.hero .sub { font: 700 clamp(15px, 2vw, 20px) var(--f-display); letter-spacing: .3em; color: var(--gold); }
+.hero .lead { margin: 6px 0 0; font-size: clamp(20px, 2.4vw, 24px); color: var(--soft); max-width: 38ch; font-style: italic; }
+.ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.facts span { font: 600 15px var(--f-body); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: rgba(18,12,8,.7); }
+.facts span b { color: var(--fg); }
+.status::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 8px; vertical-align: 1px; }
+.status.open::before { background: var(--aur); box-shadow: 0 0 10px var(--aur); }
+.redo { position: absolute; right: 16px; top: 16px; z-index: 7; font: 700 12px var(--f-display); letter-spacing: .06em; color: var(--muted); background: rgba(18,12,8,.8); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.redo:hover { color: var(--fg); }
+.hero.pre .wrap > * { opacity: 0; }
+.hero.reveal .wrap > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero.reveal .wrap > :nth-child(2) { animation-delay: .07s } .hero.reveal .wrap > :nth-child(3) { animation-delay: .14s } .hero.reveal .wrap > :nth-child(4) { animation-delay: .21s } .hero.reveal .wrap > :nth-child(5) { animation-delay: .28s } .hero.reveal .wrap > :nth-child(6) { animation-delay: .35s }
+@keyframes rise { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero.reveal .wrap > * { animation: none; } }
+section.block { padding-block: clamp(64px, 10vw, 104px); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px 40px; margin-bottom: 30px; }
+.head h2 { font-size: clamp(34px, 5.4vw, 62px); line-height: 1.02; margin-top: 10px; }
+.head p { max-width: 44ch; margin: 0; color: var(--muted); }
+.note { margin-top: 20px; font: 15px/1.5 system-ui, sans-serif; color: var(--muted); padding: 10px 14px; border-left: 3px solid var(--gold); background: var(--bg-2); border-radius: 0 10px 10px 0; }
+.exp { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+@media (max-width: 900px) { .exp { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 560px) { .exp { grid-template-columns: minmax(0,1fr); } }
+.ex { position: relative; background: linear-gradient(170deg, var(--bg-3), var(--bg-2)); border: 1px solid var(--line); border-radius: 10px; padding: 26px 22px 22px; display: grid; gap: 8px; align-content: start; overflow: hidden; transition: border-color .3s, transform .3s; }
+.ex:hover { border-color: rgba(232,181,82,.6); transform: translateY(-3px); }
+.ex .r { font: 400 46px/1 var(--f-rune); color: var(--gold); text-shadow: 0 0 18px rgba(232,181,82,.45); }
+.ex .r.big { position: absolute; right: -6px; bottom: -18px; font-size: 120px; opacity: .06; }
+.ex h3 { font-size: 22px; } .ex p { margin: 0; color: var(--soft); }
+.feast { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 26px; align-items: center; background: linear-gradient(160deg, #3a1d10, #1b130c); border: 1px solid rgba(232,181,82,.3); border-radius: 14px; padding: clamp(24px, 4vw, 48px); }
+@media (max-width: 860px) { .feast { grid-template-columns: minmax(0,1fr); } }
+.feast h2 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.05; }
+.feast p { color: var(--soft); margin: 12px 0 0; }
+.feast ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.feast li { font: 700 13px var(--f-display); letter-spacing: .08em; padding: 8px 14px; border: 1px solid rgba(232,181,82,.4); border-radius: 999px; }
+.feast .skal { position: relative; margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(232,181,82,.35); box-shadow: 0 20px 40px -20px rgba(0,0,0,.7); }
+.feast .skal img { display: block; width: 100%; height: auto; }
+.feast .skal figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 16px 12px; text-align: center; font: 700 clamp(26px, 4vw, 40px) var(--f-display); letter-spacing: .12em; color: var(--gold); background: linear-gradient(180deg, transparent, rgba(12,9,6,.85)); text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+#experiencias .thor { margin: 0 0 18px; }
+.events { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+@media (max-width: 860px) { .events { grid-template-columns: minmax(0,1fr); } }
+.ev { border: 1px solid var(--line); border-radius: 10px; padding: 24px; background: var(--bg-2); display: grid; gap: 8px; }
+.ev .k { font: 700 11px var(--f-display); letter-spacing: .2em; color: var(--aur); }
+.ev h3 { font-size: 22px; } .ev p { margin: 0; color: var(--soft); }
+.thor { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 22px; align-items: center; border: 1px solid rgba(232,181,82,.35); border-radius: 14px; padding: 26px; background: radial-gradient(60% 120% at 0% 50%, rgba(232,181,82,.12), transparent), var(--bg-2); margin-top: 16px; }
+@media (max-width: 560px) { .thor { grid-template-columns: minmax(0,1fr); } }
+.thor svg { width: 90px; height: 90px; }
+.shop { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+@media (max-width: 760px) { .shop { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; } }
+.pr { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg-2); }
+.pr img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.pr figcaption { padding: 10px 12px 12px; display: grid; gap: 2px; } .pr b { color: var(--gold); font-size: 17px; } .pr span { color: var(--soft); font-size: 15px; }
+.buy { margin-top: 16px; border: 1px solid rgba(232,181,82,.35); border-radius: 12px; padding: 20px 22px; background: var(--bg-2); display: grid; gap: 10px; justify-items: start; }
+.buy ul { margin: 0; padding-left: 20px; color: var(--soft); display: grid; gap: 4px; }
+.thor-img { width: 240px; max-width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px; border: 1px solid rgba(232,181,82,.45); box-shadow: 0 10px 30px rgba(0,0,0,.45); display: block; }
+@media (max-width: 560px) { .thor-img { width: 100%; } }
+.thor h3 { font-size: 26px; } .thor p { margin: 6px 0 0; color: var(--soft); }
+.visit { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 16px; }
+@media (max-width: 860px) { .visit { grid-template-columns: minmax(0,1fr); } }
+.map { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); min-height: 320px; }
+.map iframe { width: 100%; height: 100%; min-height: 320px; border: 0; display: block; filter: sepia(.35) saturate(.8) brightness(.9); }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 26px; background: var(--bg-2); display: grid; gap: 10px; align-content: start; }
+.card h3 { font-size: 22px; } .card p { margin: 0; color: var(--soft); }
+.hours { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0; font-variant-numeric: tabular-nums; }
+.hours dt { color: var(--muted); } .hours dd { margin: 0; color: var(--soft); }
+.hours .today { color: var(--fg); font-weight: 700; }
+footer { padding-block: 40px 96px; border-top: 1px solid var(--line); color: var(--muted); font: 14px system-ui, sans-serif; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 30px; }
+.like { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40; background: #25d366; color: #fff; font: 700 14px system-ui, sans-serif; padding: 12px 18px; border-radius: 999px; text-decoration: none; box-shadow: 0 10px 24px rgba(0,0,0,.35); display: inline-flex; gap: 8px; align-items: center; }
+.like svg { width: 18px; height: 18px; }
+.game { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; min-height: 340px; display: grid; align-items: end; background: #1b130c url(juego/cover.webp) center/cover no-repeat; text-decoration: none; color: var(--fg); }
+.game::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,12,8,.15) 0%, rgba(18,12,8,.92) 62%); }
+.game > div { position: relative; padding: 28px 26px; display: grid; gap: 10px; max-width: 560px; }
+.game h3 { font: 700 clamp(28px, 4vw, 40px)/1.05 var(--f-display); }
+.game p { color: var(--soft); }
+.game .btn { justify-self: start; }
+.game .keys { display: none; font: 600 14px var(--f-body); color: var(--muted); }
+.game kbd { font: 700 12px var(--f-body); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; background: rgba(18,12,8,.7); color: var(--fg); }
+@media (pointer: fine) { .game .keys { display: block; } }
+.game-dl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; font: 600 15px var(--f-body); color: var(--muted); }
+.game-dl b { color: var(--fg); font-weight: 700; }
+.game:hover .btn { transform: translateY(-2px); }
+
+/* Efectos v2 (Ideen aus Magic UI, in Vanilla-JS): Runen-Scramble der Titel (Hyper Text), Runen-Laufband (Marquee),
+   goldener Lichtstrahl um die Thor-Karte (Border Beam), Spotlight auf Karten (Magic Card), Glanz-Button (Shimmer), Blur Fade. */
+.rq { position: relative; z-index: 2; background: linear-gradient(90deg, #1b130c, #2a1d12, #1b130c); border-block: 1px solid rgba(232,181,82,.3); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.rq .track { display: flex; width: max-content; animation: rq 48s linear infinite; }
+.rq span { display: inline-flex; align-items: center; gap: 14px; padding: 14px 22px; font: 700 15px var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: var(--fg); white-space: nowrap; }
+.rq span i { font: 400 22px var(--f-rune); color: var(--gold); font-style: normal; text-shadow: 0 0 12px rgba(232,181,82,.5); }
+@keyframes rq { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .rq .track { animation: none; } }
+@property --beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.thor { position: relative; isolation: isolate; }
+.thor::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 3px; z-index: -1; pointer-events: none; filter: drop-shadow(0 0 6px rgba(232,181,82,.8));
+  background: conic-gradient(from var(--beam), transparent 0 55%, rgba(232,181,82,.35) 72%, #ffe3a3 88%, #e8b552 94%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: beam 6s linear infinite; }
+@keyframes beam { to { --beam: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .thor::before { animation: none; } }
+.ex, .pr, .ev { position: relative; }
+.ex::after, .pr::after, .ev::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(232,181,82,.18), transparent 70%); box-shadow: inset 0 0 0 1px rgba(232,181,82,.0); }
+.ex:hover::after, .pr:hover::after, .ev:hover::after { opacity: 1; }
+.btn.shine { position: relative; overflow: hidden; }
+.btn.shine::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent); animation: shine 3.6s ease-in-out infinite 1.5s; }
+@keyframes shine { 0% { left: -60%; } 55%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .btn.shine::after { display: none; } }
+@media (min-width: 901px) { .exp { grid-template-columns: repeat(4, minmax(0,1fr)) !important; } }
+.thor-img.poster-img { aspect-ratio: auto; object-fit: contain; }
+.stores { display: grid; gap: 22px; margin-top: 8px; }
+.store { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg-2); }
+.store:nth-child(even) { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); }
+.store:nth-child(even) img { order: 2; }
+.store img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
+.store > div { padding: clamp(22px,3vw,36px); display: grid; gap: 10px; align-content: center; }
+.store h3 { font-size: clamp(24px,3vw,32px); margin: 0; }
+.store p { margin: 0; color: var(--soft); }
+.store q { display: block; font-style: italic; color: var(--gold); quotes: "«" "»"; }
+.store .ig { color: var(--gold); text-decoration: none; font-weight: 600; }
+@media (max-width: 760px) { .store, .store:nth-child(even) { grid-template-columns: minmax(0,1fr); } .store:nth-child(even) img { order: 0; } .store img { height: auto; aspect-ratio: 4/3; min-height: 0; } }
+.insta { display: flex; align-items: center; gap: clamp(20px,4vw,44px); border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); padding: clamp(22px,3vw,34px); }
+.insta .qr { width: 190px; flex: none; border-radius: 10px; }
+.insta h3 { font-size: clamp(24px,3vw,32px); margin: 6px 0 8px; }
+.insta p { margin: 0 0 14px; color: var(--soft); }
+.insta .handle { display: inline-block; font-size: 24px; font-weight: 600; color: var(--gold); text-decoration: none; margin-bottom: 8px; }
+.insta .scan { font-size: 16px; color: var(--muted); margin: 12px 0 0; }
+@media (max-width: 760px) { .insta .qr, .insta .scan { display: none; } .insta { text-align: center; justify-content: center; } }
+.zoomable { cursor: zoom-in; }
+#lb { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; background: rgba(8,5,3,.97); backdrop-filter: blur(6px); padding: 56px 16px 70px; }
+#lb.open { display: flex; animation: lbIn .25s ease; }
+@keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+#lb figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+#lb img { max-width: min(1200px, 100%); max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); width: auto; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.7); border: 1px solid rgba(232,181,82,.35); animation: lbZoom .3s cubic-bezier(.2,.7,.2,1); }
+@keyframes lbZoom { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+#lb figcaption { color: var(--soft); font-size: 17px; text-align: center; max-width: 70ch; }
+#lb button { position: absolute; background: rgba(18,12,8,.75); color: var(--fg); border: 1px solid var(--line); border-radius: 50%; width: 46px; height: 46px; font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+#lb button:hover { border-color: var(--gold); color: var(--gold); }
+#lb .x { top: 12px; right: 12px; }
+#lb .pv { left: 12px; top: 50%; transform: translateY(-50%); }
+#lb .nx { right: 12px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 600px) { #lb .pv, #lb .nx { top: auto; bottom: 14px; transform: none; } #lb .pv { left: calc(50% - 56px); } #lb .nx { right: calc(50% - 56px); } }
+.card.artes { grid-template-columns: minmax(0,280px) minmax(0,1fr); gap: 26px; align-items: center; }
+@media (max-width: 700px) { .card.artes { grid-template-columns: minmax(0,1fr); } }
+.artes-img { width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(232,181,82,.4); box-shadow: 0 12px 30px rgba(0,0,0,.45); display: block; }
+.sw { white-space: nowrap; }
+.sc { display: inline-block; text-align: center; }
+.sc.rn { font-family: var(--f-rune); font-size: .78em; color: var(--gold); opacity: .75; text-shadow: 0 0 10px rgba(232,181,82,.45); }
+.sc.ok { animation: settle .45s ease-out both; }
+@keyframes settle { from { opacity: 0; filter: blur(4px); transform: translateY(.06em); } to { opacity: 1; filter: none; transform: none; } }
+html.js .bf { opacity: 0; filter: blur(8px); transform: translateY(16px); transition: opacity .8s ease, filter .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+html.js .bf.in { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { html.js .bf { opacity: 1; filter: none; transform: none; transition: none; } }
+</style>
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Asgard · El legado de Odín", "description": "Espacio temático germano-nórdico en San Telmo: runas, hidromiel, cerveza artesanal, artesanos y celebraciones.", "url": "https://ellegadodeodin.com/", "telephone": "+54 9 11 6709-3542", "image": "https://ellegadodeodin.com/og.jpg", "address": {"@type": "PostalAddress", "streetAddress": "Humberto 1° 475", "addressLocality": "San Telmo, Ciudad Autónoma de Buenos Aires", "addressCountry": "AR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "12:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "20:00"}], "sameAs": ["https://www.instagram.com/ellegadodeodin/"]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></symbol>
+</svg>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>ᚨ</i>ASGARD</a>
+    <div class="lang" role="group" aria-label="Idioma / Language / Língua"><a data-l="es" href="?lang=es" hreflang="es">ES</a><a data-l="en" href="?lang=en" hreflang="en">EN</a><a data-l="pt" href="?lang=pt" hreflang="pt">PT</a></div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">MENÚ</button>
+    <nav class="links" id="links"><a href="#experiencias">Experiencias</a><a href="#tienda">Tienda</a><a href="#juego">Juego</a><a href="#celebraciones">Celebraciones</a><a href="#eventos">Eventos</a><a href="#visita">Visitanos</a><a class="btn" href="#visita">Cómo llegar</a></nav>
+  </div>
+</header>
+<section class="hero pre" id="top">
+  <canvas class="aurora" id="aurora" aria-hidden="true"></canvas>
+  <svg class="ridge" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200V120l80-40 70 30 90-70 110 60 60-30 120 80 90-50 100 40 80-70 120 60 90-30 100 50 90-20V200z" fill="#0c0906"/><path d="M0 200V160l120-30 90 20 140-40 110 30 150-30 120 40 160-30 140 30 170-20V200z" fill="#120c08"/></svg>
+  <div class="wrap">
+    <div class="runes" aria-hidden="true">ᚠᚢᚦᚨᚱᚲ ᚷᚹᚺᚾᛁᛃ</div>
+    <h1>ASGARD</h1>
+    <div class="sub">EL LEGADO DE ODÍN</div>
+    <p class="lead">Espacio temático germano-nórdico en San Telmo. Runas, hidromiel, amuletos y artesanía: viví la experiencia vikinga.</p>
+    <div class="ctas"><a class="btn shine" href="#visita">Cómo llegar</a></div>
+    <div class="facts"><span class="status" id="statusChip">Vie a Dom desde las 12</span><span><b>Humberto 1° 475</b> · San Telmo</span></div>
+  </div>
+  <button class="redo" type="button" id="redo" hidden>↻ Formar el muro</button>
+</section>
+<div class="rq" aria-label="Runas, hidromiel, amuletos y más en Asgard"><div class="track" aria-hidden="true"><span><i>ᚱ</i>Lecturas de runas</span><span><i>ᛗ</i>Hidromiel</span><span><i>ᚹ</i>Armonización rúnica</span><span><i>ᛉ</i>Amuletos rúnicos</span><span><i>ᛚ</i>Bebidas ancestrales</span><span><i>ᛋ</i>Cristales de la Tierra</span><span><i>ᚦ</i>Foto con Thor los domingos</span><span><i>ᚨ</i>Viernes a domingos desde las 12</span><span><i>ᛟ</i>Humberto 1° 475 · San Telmo</span><span><i>ᚱ</i>Lecturas de runas</span><span><i>ᛗ</i>Hidromiel</span><span><i>ᚹ</i>Armonización rúnica</span><span><i>ᛉ</i>Amuletos rúnicos</span><span><i>ᛚ</i>Bebidas ancestrales</span><span><i>ᛋ</i>Cristales de la Tierra</span><span><i>ᚦ</i>Foto con Thor los domingos</span><span><i>ᚨ</i>Viernes a domingos desde las 12</span><span><i>ᛟ</i>Humberto 1° 475 · San Telmo</span></div></div>
+<section class="block" id="experiencias">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker">Experiencias</div><h2>El legado de Odín</h2></div><p>Un rincón del norte en el corazón de San Telmo. Entrá, probá y llevate un pedacito de Asgard.</p></div>
+    <div class="thor"><img class="thor-img" src="runas.webp" alt="La völva en su rincón de lectura de runas en Asgard, con la mesa de runas y cristales" loading="lazy" width="1000" height="1333">
+      <div><div class="kicker">A voluntad</div><h3>Lectura de runas</h3><p>Sentate a la mesa de la völva y consultá a las runas del Futhark antiguo. Las lecturas son a voluntad, cuando visitás Asgard.</p></div></div>
+    <div class="thor"><img class="thor-img" src="thor.webp" alt="Thor alza su martillo junto a su escudo en El Legado de Odín" loading="lazy" width="1000" height="1333">
+      <div><div class="kicker">Los domingos</div><h3>¡El mismísimo Thor te está esperando!</h3><p>Vení a conocerlo en persona y sacate una foto con el dios del trueno.</p></div></div>
+    <div class="thor"><img class="thor-img poster-img" src="hidromiel.webp?v=475" alt="Hidromiel Asgard: botellas de hidromiel y vino especiado con la runa Othala, degustaciones los fines de semana" loading="lazy" width="828" height="1083">
+      <div><div class="kicker">Degustaciones los fines de semana</div><h3>Hidromiel Asgard</h3><p>Descubrí la auténtica hidromiel de Asgard, elaborada artesanalmente para quienes buscan algo diferente. También hay vino especiado nórdico.</p></div></div>
+    <div class="thor"><img class="thor-img poster-img" src="birrenzen.webp" alt="Cerveza Artesanal Birrenzen: dos botellas, una rojiza y una dorada, bajo un cartel de madera con el valknut" loading="lazy" width="1086" height="1448">
+      <div><div class="kicker">Producción local · Hecha en la Ciudad de Bosques</div><h3>Cerveza artesanal Birrenzen</h3><p><i>«Compre producción local»</i></p><p><b>Roja:</b> enfatiza la malta, dulce y redondeada. De color oscuro rojizo, con leves notas de malta tostada; una ale fuerte con carácter a malta, típico de las Scottish Ales, y alta complejidad de sabores.</p><p><b>Dorada:</b> brillante y luminosa, refrescante, de cuerpo firme con un acabado a lúpulo apetitoso y bien balanceado. La combinación de maltas Munich y caramelo le da una cremosidad muy especial.</p></div></div>
+    <div class="exp" id="exp"></div>
+    <p class="note">Precios y novedades: consultanos por <a href="https://wa.me/5491167093542?text=Hola%20Asgard!%20Quiero%20consultar%20por%20las%20experiencias." target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </div>
+</section>
+<section class="block" id="tienda" style="padding-top:0">
+  <span id="artesanos"></span>
+  <div class="wrap">
+    <div class="head"><div><div class="kicker">Los artesanos de Asgard</div><h2>Nuestros puestos</h2></div><p>Bajo el mismo techo conviven artesanos y emprendedores que comparten el espíritu de Asgard. Conocelos.</p></div>
+    <div class="stores">
+      <article class="store"><img src="shops/cristales-de-la-tierra.webp" alt="Puesto de Cristales de la Tierra: geodas de amatista, cuarzos, lámparas de sal y piedras con sus nombres" loading="lazy" width="1400" height="1050"><div><div class="kicker">Piedras y cristales</div><h3>Cristales de la Tierra</h3><p>En Cristales de la Tierra podés conseguir desde piedras y cristales hasta todo lo necesario para hacer terapias y decorar tu ambiente.</p><p>También hay cristales que trabajan tu espacio: desde energizar hasta transmutar las vibraciones en el lugar que necesites.</p><a class="ig" href="https://instagram.com/cristales.de.la.tierra" target="_blank" rel="noopener">@cristales.de.la.tierra</a></div></article>
+      <article class="store"><img src="shops/zaid.webp" alt="Puesto de Zaid Cosmética Natural: jabones, aceites, cremas y sales hechos a mano" loading="lazy" width="1400" height="1050"><div><div class="kicker">Cosmética natural</div><h3>Zaid Cosmética Natural</h3><p>Productos naturales hechos de manera artesanal, con hierbas, aceites y mantecas vegetales. Productos medicinales, de higiene personal y mucho más.</p><q>La revolución natural de lo ancestral</q></div></article>
+      <article class="store"><img src="shops/arte-talizman.webp" alt="Rincón de Arte Talizman: pinturas de personajes mitológicos nórdicos, tapices y amuletos" loading="lazy" width="1600" height="959"><div><div class="kicker">Arte nórdico</div><h3>Arte Talizman</h3><p>Pinturas que capturan la esencia nórdica.</p><p>Transformo el lienzo en portales hacia un reino donde personajes mitológicos tejen lazos entre lo humano y lo divino…</p></div></article>
+      <article class="store"><img src="shops/joyeria-nordica.webp" alt="Puesto de joyería artesanal nórdica: collares, anillos, pulseras de cobre y dijes con runas" loading="lazy" width="1280" height="960"><div><div class="kicker">Joyería</div><h3>Joyería artesanal nórdica</h3><p>En diversos materiales.</p><a class="ig" href="https://www.instagram.com/alecepedda64/" target="_blank" rel="noopener">@alecepedda64</a><a class="ig" href="https://www.instagram.com/gmarcelab40/" target="_blank" rel="noopener">@gmarcelab40</a></div></article>
+      <article class="store"><img src="shops/luz-del-norte.webp" alt="Puesto de Luz del Norte: infusiones botánicas en bolsitas kraft con etiquetas, bajo un tapiz con un guerrero nórdico" loading="lazy" width="960" height="1280" style="object-position:50% 45%"><div><div class="kicker">Infusiones botánicas</div><h3>Luz del Norte</h3><p>Luz del Norte nace como una invitación a reconectar con nuestra propia naturaleza, respetar nuestros ritmos y redescubrir el valor de una pausa.</p><p>En esta oportunidad, te acercamos una colección de infusiones botánicas de autor, inspiradas en la esencia nórdica y elaboradas artesanalmente para acompañar tu bienestar a través de los aromas, los sabores y la naturaleza.</p><p>Encontranos acá en San Telmo y seguinos para conocer más de cada una.</p><a class="ig" href="https://www.instagram.com/luzdelnorteblends/" target="_blank" rel="noopener">@luzdelnorteblends</a></div></article>
+    </div>
+    <div class="buy" style="margin-top:22px"><h3>Elegí cómo comprar</h3><ul><li>Compra presencial en Asgard</li><li>Reservas y pedidos por WhatsApp</li><li>Regalos personalizados y combos especiales</li><li>Consultá por envíos a domicilio</li></ul><a class="btn" href="https://wa.me/5491167093542?text=Hola%20Asgard!%20Quiero%20consultar%20por%20un%20producto." target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+  </div>
+</section>
+<section class="block" id="juego" style="padding-top:0">
+  <div class="wrap"><a class="game" href="juego/"><div><div class="kicker">Minijuego</div><h3>Mjölnir Lost</h3><p>Loki robó el martillo de Thor. Saltá por once mundos, juntá monedas y recuperá a Mjölnir. Se juega en el celular o en la compu.</p><span class="btn">⚡ Jugar ahora</span><span class="keys"><kbd>←</kbd> <kbd>→</kbd> para moverte · <kbd>Espacio</kbd> para saltar</span></div></a>
+    <div class="game-dl"><a class="btn ghost" href="juego/mjolnir-lost.html" download="Mjolnir-Lost.html">⬇ Descargar para PC</a><span>¿Lo querés como app en el celular? Abrí el juego y elegí <b>«Instalar como app»</b> en el menú: queda con su ícono en la pantalla de inicio y funciona sin internet.</span></div></div>
+</section>
+<section class="block" id="celebraciones" style="padding-top:0">
+  <div class="wrap">
+    <div class="feast">
+      <div><div class="kicker">Celebraciones</div><h2>Festejá como en el gran salón de Odín</h2><p>Tu celebración, una experiencia diferente: banquetes, bebidas nórdicas, música, ambientación, runas y experiencias ancestrales.</p><ul><li>CUMPLEAÑOS</li><li>DESPEDIDAS</li><li>ANIVERSARIOS</li><li>REUNIONES ESPECIALES</li></ul><div class="ctas" style="justify-content:flex-start;margin-top:20px"><a class="btn" href="https://wa.me/5491167093542?text=Hola%20Asgard!%20Quiero%20consultar%20por%20una%20celebraci%C3%B3n." target="_blank" rel="noopener">Consultar fecha</a></div></div>
+      <figure class="skal"><img src="skal.webp" alt="Vikingos brindando con jarras de cerveza en el gran salón" loading="lazy" width="1200" height="896"><figcaption>¡SKÅL!</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="block" id="eventos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker">Eventos</div><h2>Bajo las auroras</h2></div><p>Encuentros, ceremonias y talleres. Seguí nuestras redes para las próximas fechas.</p></div>
+    <div class="events">
+      <article class="ev"><span class="k">TALLER DE RUNAS · VIERNES 18:30</span><h3>El llamado de las runas</h3><p>Con la Völva Silvia (Laberinto Pagano): el Futhark antiguo, origen y significado de las runas, interpretación simbólica, armonización ancestral y tu amuleto del destino. Cupos limitados, inscripción por WhatsApp.</p></article>
+      <article class="ev"><span class="k">CEREMONIAS</span><h3>El despertar del nuevo ciclo</h3><p>Junto a la Comunidad Pagana Germano-Nórdica celebramos los ciclos del año, como el Equinoccio de Primavera.</p></article>
+      <article class="ev"><span class="k">ENCUENTROS</span><h3>Degustación de té</h3><p>Un momento para habitar el tiempo y desconectar del ruido.</p></article>
+    </div>
+  </div>
+</section>
+<section class="block" style="padding-top:0">
+  <div class="wrap"><div class="card artes"><img class="artes-img" src="artesanos.webp" alt="Afiche: ¡Asgard abre su convocatoria de artesanos! Escribinos al WhatsApp 11 6709-3542 (Leonardo). Los cupos son limitados." loading="lazy" width="828" height="1224"><div><div class="kicker">Convocatoria</div><h3 style="margin-top:6px;font-size:clamp(24px,3vw,34px)">¡Asgard abre su convocatoria de artesanos!</h3><p style="margin-top:8px">Si creás piezas inspiradas en la cultura germano-nórdica, esta es tu oportunidad de mostrar tu trabajo. ¡Los cupos son limitados!</p><p style="margin-top:8px">Escribile a Leonardo por WhatsApp: 11 6709-3542.</p><div class="ctas" style="justify-content:flex-start;margin-top:14px"><a class="btn shine" href="https://wa.me/5491167093542?text=Hola%20Leonardo!%20Quiero%20participar%20de%20la%20convocatoria%20de%20artesanos." target="_blank" rel="noopener">Escribile a Leonardo</a></div></div></div></div>
+</section>
+<section class="block" id="instagram" style="padding-top:0">
+  <div class="wrap"><div class="insta"><img class="qr" src="qr/qr-web.svg" alt="Código QR al Instagram de Asgard, @ellegadodeodin" width="190" height="190" loading="lazy"><div><div class="kicker">Instagram</div><h3>Seguinos en Instagram</h3><a class="handle" href="https://www.instagram.com/ellegadodeodin/" target="_blank" rel="noopener">@ellegadodeodin</a><p>Novedades, eventos, ceremonias y lo nuevo de nuestros artesanos.</p><a class="btn" href="https://www.instagram.com/ellegadodeodin/" target="_blank" rel="noopener">Abrir Instagram</a><p class="scan">O escaneá el código con la cámara de tu celular.</p></div></div></div>
+</section>
+<section class="block" id="visita" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker">Visitanos</div><h2>Humberto 1° 475</h2></div><p>San Telmo, Ciudad de Buenos Aires.</p></div>
+    <div class="visit">
+      <div class="map"><iframe title="Mapa: Asgard, Humberto 1° 475" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-58.3790%2C-34.6235%2C-58.3660%2C-34.6177&amp;layer=mapnik&amp;marker=-34.62066%2C-58.37261"></iframe></div>
+      <div class="card"><h3>Horarios</h3><dl class="hours" id="hours"></dl><p style="font-size:16px;color:var(--muted)">Feriados: abierto.</p><h3 style="margin-top:6px">Dirección</h3><p>Humberto 1° 475, San Telmo, CABA</p><p>Reservas: <a href="https://wa.me/5491167093542?text=Hola%20Asgard!%20Quiero%20hacer%20una%20reserva." target="_blank" rel="noopener">11 6709-3542</a></p><p>Instagram: <a href="https://www.instagram.com/ellegadodeodin/" target="_blank" rel="noopener">@ellegadodeodin</a></p>
+        <div class="ctas" style="justify-content:flex-start"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Humberto%20Primo%20475%20San%20Telmo%20Buenos%20Aires" target="_blank" rel="noopener">Cómo llegar ↗</a><a class="btn ghost" href="https://wa.me/5491167093542?text=Hola%20Asgard!%20Quiero%20hacer%20una%20reserva." target="_blank" rel="noopener">WhatsApp</a></div></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Asgard · El legado de Odín · Espacio temático germano-nórdico · Humberto 1° 475, San Telmo · <a href="https://www.instagram.com/ellegadodeodin/" target="_blank" rel="noopener">@ellegadodeodin</a></span><span>Diseño web: <a href="https://5hitcake.github.io/JanOberle/" target="_blank" rel="noopener">Jota Labs</a></span></div></footer>
+<a class="like" href="https://wa.me/5491167093542?text=Hola%20Asgard!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Escribinos</a>
+<script>
+/* Idioma: español por defecto, inglés/portugués con ?lang=en|pt (se recuerda) */
+(() => {
+  const OK = ["es", "en", "pt"]; let L = "es";
+  try { const q = new URLSearchParams(location.search).get("lang"); if (OK.includes(q)) { L = q; localStorage.setItem("asgLang", q); } else L = OK.includes(localStorage.getItem("asgLang")) ? localStorage.getItem("asgLang") : "es"; } catch (e) {}
+  document.querySelectorAll(".lang a").forEach((a) => a.classList.toggle("on", a.dataset.l === L));
+  if (L === "es") return;
+  const I = {"en": {"T": {"Producción local · Hecha en la Ciudad de Bosques": "Local production · Made in the City of Forests", "Cerveza artesanal Birrenzen": "Birrenzen craft beer", "«Compre producción local»": "«Buy local»", "enfatiza la malta, dulce y redondeada. De color oscuro rojizo, con leves notas de malta tostada; una ale fuerte con carácter a malta, típico de las Scottish Ales, y alta complejidad de sabores.": "malt-forward, sweet and rounded. Dark reddish in colour with light notes of toasted malt; a strong, malty ale in the style of Scottish Ales, with great complexity of flavour.", "Roja:": "Red:", "brillante y luminosa, refrescante, de cuerpo firme con un acabado a lúpulo apetitoso y bien balanceado. La combinación de maltas Munich y caramelo le da una cremosidad muy especial.": "bright and luminous, thirst-quenching, firm-bodied with an appetising, well-balanced hop finish. The combination of Munich and caramel malts gives it a very special creaminess.", "Dorada:": "Golden:", "Infusiones botánicas": "Botanical infusions", "Luz del Norte nace como una invitación a reconectar con nuestra propia naturaleza, respetar nuestros ritmos y redescubrir el valor de una pausa.": "Luz del Norte was born as an invitation to reconnect with our own nature, respect our rhythms and rediscover the value of a pause.", "En esta oportunidad, te acercamos una colección de infusiones botánicas de autor, inspiradas en la esencia nórdica y elaboradas artesanalmente para acompañar tu bienestar a través de los aromas, los sabores y la naturaleza.": "Here we bring you a collection of signature botanical infusions, inspired by the Norse spirit and handcrafted to support your wellbeing through aromas, flavours and nature.", "Encontranos acá en San Telmo y seguinos para conocer más de cada una.": "Find us here in San Telmo and follow us to learn more about each one.", "Joyería": "Jewellery", "Joyería artesanal nórdica": "Handmade Norse jewellery", "En diversos materiales.": "In a variety of materials.", "Piedras y cristales": "Stones and crystals", "MENÚ": "MENU", "Experiencias": "Experiences", "Tienda": "Shop", "Artesanos": "Artisans", "Juego": "Game", "Celebraciones": "Celebrations", "Eventos": "Events", "Visitanos": "Visit us", "Cómo llegar": "Directions", "EL LEGADO DE ODÍN": "ODIN’S LEGACY", "Espacio temático germano-nórdico en San Telmo. Runas, hidromiel, amuletos y artesanía: viví la experiencia vikinga.": "A Germanic-Norse themed space in San Telmo. Runes, mead, amulets and crafts: live the Viking experience.", "Vie a Dom desde las 12": "Fri to Sun from 12 pm", "↻ Formar el muro": "↻ Form the shield wall", "Lecturas de runas": "Rune readings", "Hidromiel": "Mead", "Armonización rúnica": "Runic harmonization", "Amuletos rúnicos": "Runic amulets", "Bebidas ancestrales": "Ancestral drinks", "Foto con Thor los domingos": "Photo with Thor on Sundays", "Viernes a domingos desde las 12": "Fridays to Sundays from 12 pm", "El legado de Odín": "Odin’s legacy", "Un rincón del norte en el corazón de San Telmo. Entrá, probá y llevate un pedacito de Asgard.": "A corner of the North in the heart of San Telmo. Come in, have a taste and take a little piece of Asgard home.", "A voluntad": "Pay what you wish", "Lectura de runas": "Rune reading", "Sentate a la mesa de la völva y consultá a las runas del Futhark antiguo. Las lecturas son a voluntad, cuando visitás Asgard.": "Take a seat at the völva’s table and consult the runes of the Elder Futhark. Readings are pay-what-you-wish, whenever you visit Asgard.", "Los domingos": "On Sundays", "¡El mismísimo Thor te está esperando!": "Thor himself is waiting for you!", "Vení a conocerlo en persona y sacate una foto con el dios del trueno.": "Come meet him in person and take a photo with the god of thunder.", "Degustaciones los fines de semana": "Tastings on weekends", "Hidromiel Asgard": "Asgard Mead", "Descubrí la auténtica hidromiel de Asgard, elaborada artesanalmente para quienes buscan algo diferente. También hay vino especiado nórdico.": "Discover Asgard’s authentic mead, handcrafted for those looking for something different. There’s also Nordic spiced wine.", "Precios y novedades: consultanos por": "Prices and news: ask us on", "Tradición · Artesanía · Espiritualidad": "Tradition · Craft · Spirituality", "Regalá algo que tenga una historia para contar.": "Give a gift with a story to tell.", "Elegí cómo comprar": "Choose how to buy", "Compra presencial en Asgard": "In person at Asgard", "Reservas y pedidos por WhatsApp": "Reservations and orders via WhatsApp", "Regalos personalizados y combos especiales": "Personalised gifts and special bundles", "Consultá por envíos a domicilio": "Ask us about home delivery", "Consultar por WhatsApp": "Ask on WhatsApp", "Los artesanos de Asgard": "The artisans of Asgard", "Nuestros puestos": "Our stalls", "Bajo el mismo techo conviven artesanos y emprendedores que comparten el espíritu de Asgard. Conocelos.": "Under one roof you’ll find artisans and makers who share the spirit of Asgard. Meet them.", "En Cristales de la Tierra podés conseguir desde piedras y cristales hasta todo lo necesario para hacer terapias y decorar tu ambiente.": "At Cristales de la Tierra you’ll find everything from stones and crystals to all you need for therapies and to decorate your space.", "También hay cristales que trabajan tu espacio: desde energizar hasta transmutar las vibraciones en el lugar que necesites.": "There are also crystals that work on your space: from energizing it to transmuting the vibrations wherever you need.", "Cosmética natural": "Natural cosmetics", "Productos naturales hechos de manera artesanal, con hierbas, aceites y mantecas vegetales. Productos medicinales, de higiene personal y mucho más.": "Natural, handmade products with herbs, oils and plant butters. Medicinal products, personal care and much more.", "La revolución natural de lo ancestral": "The natural revolution of the ancestral", "Arte nórdico": "Norse art", "Pinturas que capturan la esencia nórdica.": "Paintings that capture the Norse spirit.", "Transformo el lienzo en portales hacia un reino donde personajes mitológicos tejen lazos entre lo humano y lo divino…": "I turn the canvas into portals to a realm where mythological figures weave bonds between the human and the divine…", "Minijuego": "Mini game", "Loki robó el martillo de Thor. Saltá por once mundos, juntá monedas y recuperá a Mjölnir. Se juega en el celular o en la compu.": "Loki stole Thor’s hammer. Jump through eleven worlds, collect coins and get Mjölnir back. Play on your phone or computer.", "⚡ Jugar ahora": "⚡ Play now", "para moverte ·": "to move ·", "Espacio": "Space", "para saltar": "to jump", "⬇ Descargar para PC": "⬇ Download for PC", "¿Lo querés como app en el celular? Abrí el juego y elegí": "Want it as an app on your phone? Open the game and choose", "«Instalar como app»": "«Instalar como app» (Install as app)", "en el menú: queda con su ícono en la pantalla de inicio y funciona sin internet.": "in the menu: it gets its own icon on your home screen and works offline.", "Festejá como en el gran salón de Odín": "Celebrate like in Odin’s great hall", "Tu celebración, una experiencia diferente: banquetes, bebidas nórdicas, música, ambientación, runas y experiencias ancestrales.": "Your celebration, a different experience: feasts, Nordic drinks, music, themed decor, runes and ancestral experiences.", "CUMPLEAÑOS": "BIRTHDAYS", "DESPEDIDAS": "FAREWELLS", "ANIVERSARIOS": "ANNIVERSARIES", "REUNIONES ESPECIALES": "SPECIAL GATHERINGS", "Consultar fecha": "Check a date", "Bajo las auroras": "Under the northern lights", "Encuentros, ceremonias y talleres. Seguí nuestras redes para las próximas fechas.": "Gatherings, ceremonies and workshops. Follow us on social media for upcoming dates.", "TALLER DE RUNAS · VIERNES 18:30": "RUNE WORKSHOP · FRIDAYS 6:30 PM", "El llamado de las runas": "The call of the runes", "Con la Völva Silvia (Laberinto Pagano): el Futhark antiguo, origen y significado de las runas, interpretación simbólica, armonización ancestral y tu amuleto del destino. Cupos limitados, inscripción por WhatsApp.": "With Völva Silvia (Laberinto Pagano): the Elder Futhark, the origin and meaning of the runes, symbolic interpretation, ancestral harmonization and your amulet of destiny. Limited places, sign up via WhatsApp.", "CEREMONIAS": "CEREMONIES", "El despertar del nuevo ciclo": "The awakening of the new cycle", "Junto a la Comunidad Pagana Germano-Nórdica celebramos los ciclos del año, como el Equinoccio de Primavera.": "Together with the Germanic-Norse Pagan Community we celebrate the cycles of the year, such as the Spring Equinox.", "ENCUENTROS": "GATHERINGS", "Degustación de té": "Tea tasting", "Un momento para habitar el tiempo y desconectar del ruido.": "A moment to slow down and disconnect from the noise.", "Convocatoria": "Open call", "¡Asgard abre su convocatoria de artesanos!": "Asgard is calling for artisans!", "Si creás piezas inspiradas en la cultura germano-nórdica, esta es tu oportunidad de mostrar tu trabajo. ¡Los cupos son limitados!": "If you create pieces inspired by Germanic-Norse culture, this is your chance to show your work. Places are limited!", "Escribile a Leonardo por WhatsApp: 11 6709-3542.": "Message Leonardo on WhatsApp: +54 11 6709-3542.", "Escribile a Leonardo": "Message Leonardo", "Seguinos en Instagram": "Follow us on Instagram", "Novedades, eventos, ceremonias y lo nuevo de nuestros artesanos.": "News, events, ceremonies and the latest from our artisans.", "Abrir Instagram": "Open Instagram", "O escaneá el código con la cámara de tu celular.": "Or scan the code with your phone camera.", "San Telmo, Ciudad de Buenos Aires.": "San Telmo, Buenos Aires.", "Horarios": "Opening hours", "Feriados: abierto.": "Public holidays: open.", "Dirección": "Address", "Reservas:": "Reservations:", "Cómo llegar ↗": "Directions ↗", "Asgard · El legado de Odín · Espacio temático germano-nórdico · Humberto 1° 475, San Telmo ·": "Asgard · Odin’s legacy · Germanic-Norse themed space · Humberto 1° 475, San Telmo ·", "Diseño web:": "Web design:", "más trabajos": "more work", "Escribinos": "Message us", "¡SKÅL!": "SKÅL!"}, "A": {"Cerveza Artesanal Birrenzen: dos botellas, una rojiza y una dorada, bajo un cartel de madera con el valknut": "Birrenzen Craft Beer: two bottles, one reddish and one golden, beneath a wooden sign with the valknut", "Puesto de Luz del Norte: infusiones botánicas en bolsitas kraft con etiquetas, bajo un tapiz con un guerrero nórdico": "Luz del Norte stall: botanical infusions in labelled kraft bags, beneath a tapestry of a Norse warrior", "Puesto de joyería artesanal nórdica: collares, anillos, pulseras de cobre y dijes con runas": "Handmade Norse jewellery stall: necklaces, rings, copper bracelets and rune pendants", "Runas, hidromiel, amuletos y más en Asgard": "Runes, mead, amulets and more at Asgard", "La völva en su rincón de lectura de runas en Asgard, con la mesa de runas y cristales": "The völva in her rune reading corner at Asgard, with the table of runes and crystals", "Thor alza su martillo junto a su escudo en El Legado de Odín": "Thor raises his hammer next to his shield at El Legado de Odín", "Hidromiel Asgard: botellas de hidromiel y vino especiado con la runa Othala, degustaciones los fines de semana": "Asgard Mead: bottles of mead and spiced wine with the Othala rune, tastings on weekends", "Puesto de Cristales de la Tierra: geodas de amatista, cuarzos, lámparas de sal y piedras con sus nombres": "Cristales de la Tierra stall: amethyst geodes, quartz, salt lamps and labelled stones", "Puesto de Zaid Cosmética Natural: jabones, aceites, cremas y sales hechos a mano": "Zaid Cosmética Natural stall: handmade soaps, oils, creams and salts", "Rincón de Arte Talizman: pinturas de personajes mitológicos nórdicos, tapices y amuletos": "Arte Talizman corner: paintings of Norse mythological figures, tapestries and amulets", "Vikingos brindando con jarras de cerveza en el gran salón": "Vikings toasting with tankards in the great hall", "Afiche: ¡Asgard abre su convocatoria de artesanos! Escribinos al WhatsApp 11 6709-3542 (Leonardo). Los cupos son limitados.": "Poster: Asgard is calling for artisans! Message us on WhatsApp 11 6709-3542 (Leonardo). Places are limited.", "Código QR al Instagram de Asgard, @ellegadodeodin": "QR code to Asgard’s Instagram, @ellegadodeodin", "Mapa: Asgard, Humberto 1° 475": "Map: Asgard, Humberto 1° 475"}, "W": {"Hola%20Asgard!%20Quiero%20consultar%20por%20las%20experiencias.": "Hi%20Asgard%21%20I%27d%20like%20to%20ask%20about%20the%20experiences.", "Hola%20Asgard!%20Quiero%20consultar%20por%20un%20producto.": "Hi%20Asgard%21%20I%27d%20like%20to%20ask%20about%20a%20product.", "Hola%20Asgard!%20Quiero%20consultar%20por%20una%20celebraci%C3%B3n.": "Hi%20Asgard%21%20I%27d%20like%20to%20ask%20about%20a%20celebration.", "Hola%20Leonardo!%20Quiero%20participar%20de%20la%20convocatoria%20de%20artesanos.": "Hi%20Leonardo%21%20I%27d%20like%20to%20take%20part%20in%20the%20artisans%27%20open%20call.", "Hola%20Asgard!%20Quiero%20hacer%20una%20reserva.": "Hi%20Asgard%21%20I%27d%20like%20to%20make%20a%20reservation.", "Hola%20Asgard!%20Quiero%20hacer%20una%20consulta.": "Hi%20Asgard%21%20I%20have%20a%20question."}, "head": {"title": "Asgard · Odin’s Legacy · San Telmo", "desc": "Asgard · Odin’s Legacy: a Germanic-Norse themed space in San Telmo, Buenos Aires. Runes, mead, craft beer, artisans and Viking celebrations."}, "E": [["ᚹ", "Personal harmonization", "Reconnect with your ancestral essence: breathing, calm and focus, inspired by the wisdom of the ancient Norse peoples. Book via WhatsApp."], ["ᛚ", "Legendary drinks", "Nordic spiced wine, aromatic, warm and ancestral, plus Norse cocktails exclusive to Asgard."], ["ᛉ", "Runic amulets", "Amulets with runes and Norse symbols such as the Vegvísir."], ["ᛒ", "Craft beer", "Birrenzen, locally brewed craft beer: a Scottish-style red ale and a golden ale. Skål!"]], "days": {"Mon": "Monday", "Tue": "Tuesday", "Wed": "Wednesday", "Thu": "Thursday", "Fri": "Friday", "Sat": "Saturday", "Sun": "Sunday"}, "closed": "Closed", "open": "<b>Open now</b> · until {t}", "opens": "Today we open at <b>{t}</b>", "closedNow": "Closed now · <b>Fri to Sun from 12 pm</b>"}, "pt": {"T": {"Producción local · Hecha en la Ciudad de Bosques": "Produção local · Feita na Cidade dos Bosques", "Cerveza artesanal Birrenzen": "Cerveja artesanal Birrenzen", "«Compre producción local»": "«Compre produção local»", "enfatiza la malta, dulce y redondeada. De color oscuro rojizo, con leves notas de malta tostada; una ale fuerte con carácter a malta, típico de las Scottish Ales, y alta complejidad de sabores.": "destaca o malte, doce e arredondada. De cor vermelho-escura, com leves notas de malte tostado; uma ale forte, com caráter maltado típico das Scottish Ales e grande complexidade de sabores.", "Roja:": "Vermelha:", "brillante y luminosa, refrescante, de cuerpo firme con un acabado a lúpulo apetitoso y bien balanceado. La combinación de maltas Munich y caramelo le da una cremosidad muy especial.": "brilhante e luminosa, refrescante, de corpo firme com final de lúpulo apetitoso e bem equilibrado. A combinação dos maltes Munich e caramelo lhe dá uma cremosidade muito especial.", "Dorada:": "Dourada:", "Infusiones botánicas": "Infusões botânicas", "Luz del Norte nace como una invitación a reconectar con nuestra propia naturaleza, respetar nuestros ritmos y redescubrir el valor de una pausa.": "A Luz del Norte nasce como um convite para reconectar com a nossa própria natureza, respeitar nossos ritmos e redescobrir o valor de uma pausa.", "En esta oportunidad, te acercamos una colección de infusiones botánicas de autor, inspiradas en la esencia nórdica y elaboradas artesanalmente para acompañar tu bienestar a través de los aromas, los sabores y la naturaleza.": "Aqui trazemos uma coleção de infusões botânicas autorais, inspiradas na essência nórdica e feitas artesanalmente para acompanhar o seu bem-estar através dos aromas, dos sabores e da natureza.", "Encontranos acá en San Telmo y seguinos para conocer más de cada una.": "Encontre a gente aqui em San Telmo e siga para conhecer mais sobre cada uma.", "Joyería": "Joias", "Joyería artesanal nórdica": "Joias artesanais nórdicas", "En diversos materiales.": "Em diversos materiais.", "Piedras y cristales": "Pedras e cristais", "MENÚ": "MENU", "Experiencias": "Experiências", "Tienda": "Loja", "Artesanos": "Artesãos", "Juego": "Jogo", "Celebraciones": "Celebrações", "Eventos": "Eventos", "Visitanos": "Visite-nos", "Cómo llegar": "Como chegar", "EL LEGADO DE ODÍN": "O LEGADO DE ODIN", "Espacio temático germano-nórdico en San Telmo. Runas, hidromiel, amuletos y artesanía: viví la experiencia vikinga.": "Espaço temático germano-nórdico em San Telmo. Runas, hidromel, amuletos e artesanato: viva a experiência viking.", "Vie a Dom desde las 12": "Sex a dom a partir das 12h", "↻ Formar el muro": "↻ Formar a muralha de escudos", "Lecturas de runas": "Leitura de runas", "Hidromiel": "Hidromel", "Armonización rúnica": "Harmonização rúnica", "Amuletos rúnicos": "Amuletos rúnicos", "Bebidas ancestrales": "Bebidas ancestrais", "Foto con Thor los domingos": "Foto com Thor aos domingos", "Viernes a domingos desde las 12": "Sextas a domingos a partir das 12h", "El legado de Odín": "O legado de Odin", "Un rincón del norte en el corazón de San Telmo. Entrá, probá y llevate un pedacito de Asgard.": "Um cantinho do Norte no coração de San Telmo. Entre, prove e leve um pedacinho de Asgard com você.", "A voluntad": "Contribuição livre", "Lectura de runas": "Leitura de runas", "Sentate a la mesa de la völva y consultá a las runas del Futhark antiguo. Las lecturas son a voluntad, cuando visitás Asgard.": "Sente-se à mesa da völva e consulte as runas do Futhark antigo. As leituras são por contribuição livre, quando você visita o Asgard.", "Los domingos": "Aos domingos", "¡El mismísimo Thor te está esperando!": "O próprio Thor está esperando por você!", "Vení a conocerlo en persona y sacate una foto con el dios del trueno.": "Venha conhecê-lo pessoalmente e tire uma foto com o deus do trovão.", "Degustaciones los fines de semana": "Degustações nos fins de semana", "Hidromiel Asgard": "Hidromel Asgard", "Descubrí la auténtica hidromiel de Asgard, elaborada artesanalmente para quienes buscan algo diferente. También hay vino especiado nórdico.": "Descubra o autêntico hidromel do Asgard, feito artesanalmente para quem busca algo diferente. Também temos vinho especiado nórdico.", "Precios y novedades: consultanos por": "Preços e novidades: fale com a gente pelo", "Tradición · Artesanía · Espiritualidad": "Tradição · Artesanato · Espiritualidade", "Regalá algo que tenga una historia para contar.": "Dê um presente que tenha uma história para contar.", "Elegí cómo comprar": "Escolha como comprar", "Compra presencial en Asgard": "Compra presencial no Asgard", "Reservas y pedidos por WhatsApp": "Reservas e pedidos pelo WhatsApp", "Regalos personalizados y combos especiales": "Presentes personalizados e combos especiais", "Consultá por envíos a domicilio": "Pergunte sobre entregas a domicílio", "Consultar por WhatsApp": "Perguntar pelo WhatsApp", "Los artesanos de Asgard": "Os artesãos do Asgard", "Nuestros puestos": "Nossas bancas", "Bajo el mismo techo conviven artesanos y emprendedores que comparten el espíritu de Asgard. Conocelos.": "Sob o mesmo teto convivem artesãos e empreendedores que compartilham o espírito do Asgard. Conheça-os.", "En Cristales de la Tierra podés conseguir desde piedras y cristales hasta todo lo necesario para hacer terapias y decorar tu ambiente.": "Na Cristales de la Tierra você encontra desde pedras e cristais até tudo o que precisa para fazer terapias e decorar o seu ambiente.", "También hay cristales que trabajan tu espacio: desde energizar hasta transmutar las vibraciones en el lugar que necesites.": "Também há cristais que trabalham o seu espaço: desde energizar até transmutar as vibrações onde você precisar.", "Cosmética natural": "Cosmética natural", "Productos naturales hechos de manera artesanal, con hierbas, aceites y mantecas vegetales. Productos medicinales, de higiene personal y mucho más.": "Produtos naturais feitos de forma artesanal, com ervas, óleos e manteigas vegetais. Produtos medicinais, de higiene pessoal e muito mais.", "La revolución natural de lo ancestral": "A revolução natural do ancestral", "Arte nórdico": "Arte nórdica", "Pinturas que capturan la esencia nórdica.": "Pinturas que capturam a essência nórdica.", "Transformo el lienzo en portales hacia un reino donde personajes mitológicos tejen lazos entre lo humano y lo divino…": "Transformo a tela em portais para um reino onde personagens mitológicos tecem laços entre o humano e o divino…", "Minijuego": "Minijogo", "Loki robó el martillo de Thor. Saltá por once mundos, juntá monedas y recuperá a Mjölnir. Se juega en el celular o en la compu.": "Loki roubou o martelo de Thor. Pule por onze mundos, junte moedas e recupere o Mjölnir. Dá para jogar no celular ou no computador.", "⚡ Jugar ahora": "⚡ Jogar agora", "para moverte ·": "para se mover ·", "Espacio": "Espaço", "para saltar": "para pular", "⬇ Descargar para PC": "⬇ Baixar para PC", "¿Lo querés como app en el celular? Abrí el juego y elegí": "Quer como app no celular? Abra o jogo e escolha", "«Instalar como app»": "«Instalar como app»", "en el menú: queda con su ícono en la pantalla de inicio y funciona sin internet.": "no menu: ele fica com o ícone na tela inicial e funciona sem internet.", "Festejá como en el gran salón de Odín": "Comemore como no grande salão de Odin", "Tu celebración, una experiencia diferente: banquetes, bebidas nórdicas, música, ambientación, runas y experiencias ancestrales.": "Sua comemoração, uma experiência diferente: banquetes, bebidas nórdicas, música, ambientação, runas e experiências ancestrais.", "CUMPLEAÑOS": "ANIVERSÁRIOS", "DESPEDIDAS": "DESPEDIDAS", "ANIVERSARIOS": "BODAS E DATAS ESPECIAIS", "REUNIONES ESPECIALES": "ENCONTROS ESPECIAIS", "Consultar fecha": "Consultar data", "Bajo las auroras": "Sob as auroras", "Encuentros, ceremonias y talleres. Seguí nuestras redes para las próximas fechas.": "Encontros, cerimônias e oficinas. Siga nossas redes para as próximas datas.", "TALLER DE RUNAS · VIERNES 18:30": "OFICINA DE RUNAS · SEXTAS 18H30", "El llamado de las runas": "O chamado das runas", "Con la Völva Silvia (Laberinto Pagano): el Futhark antiguo, origen y significado de las runas, interpretación simbólica, armonización ancestral y tu amuleto del destino. Cupos limitados, inscripción por WhatsApp.": "Com a Völva Silvia (Laberinto Pagano): o Futhark antigo, origem e significado das runas, interpretação simbólica, harmonização ancestral e o seu amuleto do destino. Vagas limitadas, inscrição pelo WhatsApp.", "CEREMONIAS": "CERIMÔNIAS", "El despertar del nuevo ciclo": "O despertar do novo ciclo", "Junto a la Comunidad Pagana Germano-Nórdica celebramos los ciclos del año, como el Equinoccio de Primavera.": "Junto com a Comunidade Pagã Germano-Nórdica celebramos os ciclos do ano, como o Equinócio de Primavera.", "ENCUENTROS": "ENCONTROS", "Degustación de té": "Degustação de chá", "Un momento para habitar el tiempo y desconectar del ruido.": "Um momento para habitar o tempo e se desconectar do barulho.", "Convocatoria": "Chamada aberta", "¡Asgard abre su convocatoria de artesanos!": "O Asgard abre sua chamada para artesãos!", "Si creás piezas inspiradas en la cultura germano-nórdica, esta es tu oportunidad de mostrar tu trabajo. ¡Los cupos son limitados!": "Se você cria peças inspiradas na cultura germano-nórdica, esta é a sua oportunidade de mostrar seu trabalho. As vagas são limitadas!", "Escribile a Leonardo por WhatsApp: 11 6709-3542.": "Escreva para o Leonardo pelo WhatsApp: +54 11 6709-3542.", "Escribile a Leonardo": "Escrever para o Leonardo", "Seguinos en Instagram": "Siga a gente no Instagram", "Novedades, eventos, ceremonias y lo nuevo de nuestros artesanos.": "Novidades, eventos, cerimônias e as novidades dos nossos artesãos.", "Abrir Instagram": "Abrir Instagram", "O escaneá el código con la cámara de tu celular.": "Ou escaneie o código com a câmera do seu celular.", "San Telmo, Ciudad de Buenos Aires.": "San Telmo, Buenos Aires.", "Horarios": "Horários", "Feriados: abierto.": "Feriados: aberto.", "Dirección": "Endereço", "Reservas:": "Reservas:", "Cómo llegar ↗": "Como chegar ↗", "Asgard · El legado de Odín · Espacio temático germano-nórdico · Humberto 1° 475, San Telmo ·": "Asgard · O legado de Odin · Espaço temático germano-nórdico · Humberto 1° 475, San Telmo ·", "Diseño web:": "Design do site:", "más trabajos": "mais trabalhos", "Escribinos": "Fale conosco", "¡SKÅL!": "SKÅL!"}, "A": {"Cerveza Artesanal Birrenzen: dos botellas, una rojiza y una dorada, bajo un cartel de madera con el valknut": "Cerveja Artesanal Birrenzen: duas garrafas, uma avermelhada e uma dourada, sob uma placa de madeira com o valknut", "Puesto de Luz del Norte: infusiones botánicas en bolsitas kraft con etiquetas, bajo un tapiz con un guerrero nórdico": "Banca da Luz del Norte: infusões botânicas em saquinhos kraft com etiquetas, sob uma tapeçaria de um guerreiro nórdico", "Puesto de joyería artesanal nórdica: collares, anillos, pulseras de cobre y dijes con runas": "Banca de joias artesanais nórdicas: colares, anéis, pulseiras de cobre e pingentes com runas", "Runas, hidromiel, amuletos y más en Asgard": "Runas, hidromel, amuletos e mais no Asgard", "La völva en su rincón de lectura de runas en Asgard, con la mesa de runas y cristales": "A völva no seu canto de leitura de runas no Asgard, com a mesa de runas e cristais", "Thor alza su martillo junto a su escudo en El Legado de Odín": "Thor ergue seu martelo ao lado do escudo no El Legado de Odín", "Hidromiel Asgard: botellas de hidromiel y vino especiado con la runa Othala, degustaciones los fines de semana": "Hidromel Asgard: garrafas de hidromel e vinho especiado com a runa Othala, degustações nos fins de semana", "Puesto de Cristales de la Tierra: geodas de amatista, cuarzos, lámparas de sal y piedras con sus nombres": "Banca da Cristales de la Tierra: geodos de ametista, quartzos, luminárias de sal e pedras com seus nomes", "Puesto de Zaid Cosmética Natural: jabones, aceites, cremas y sales hechos a mano": "Banca da Zaid Cosmética Natural: sabonetes, óleos, cremes e sais feitos à mão", "Rincón de Arte Talizman: pinturas de personajes mitológicos nórdicos, tapices y amuletos": "Canto da Arte Talizman: pinturas de personagens mitológicos nórdicos, tapeçarias e amuletos", "Vikingos brindando con jarras de cerveza en el gran salón": "Vikings brindando com canecas de cerveja no grande salão", "Afiche: ¡Asgard abre su convocatoria de artesanos! Escribinos al WhatsApp 11 6709-3542 (Leonardo). Los cupos son limitados.": "Cartaz: o Asgard abre sua chamada para artesãos! Escreva no WhatsApp 11 6709-3542 (Leonardo). As vagas são limitadas.", "Código QR al Instagram de Asgard, @ellegadodeodin": "Código QR para o Instagram do Asgard, @ellegadodeodin", "Mapa: Asgard, Humberto 1° 475": "Mapa: Asgard, Humberto 1° 475"}, "W": {"Hola%20Asgard!%20Quiero%20consultar%20por%20las%20experiencias.": "Ol%C3%A1%2C%20Asgard%21%20Quero%20saber%20mais%20sobre%20as%20experi%C3%AAncias.", "Hola%20Asgard!%20Quiero%20consultar%20por%20un%20producto.": "Ol%C3%A1%2C%20Asgard%21%20Quero%20perguntar%20sobre%20um%20produto.", "Hola%20Asgard!%20Quiero%20consultar%20por%20una%20celebraci%C3%B3n.": "Ol%C3%A1%2C%20Asgard%21%20Quero%20perguntar%20sobre%20uma%20comemora%C3%A7%C3%A3o.", "Hola%20Leonardo!%20Quiero%20participar%20de%20la%20convocatoria%20de%20artesanos.": "Ol%C3%A1%2C%20Leonardo%21%20Quero%20participar%20da%20chamada%20para%20artes%C3%A3os.", "Hola%20Asgard!%20Quiero%20hacer%20una%20reserva.": "Ol%C3%A1%2C%20Asgard%21%20Quero%20fazer%20uma%20reserva.", "Hola%20Asgard!%20Quiero%20hacer%20una%20consulta.": "Ol%C3%A1%2C%20Asgard%21%20Tenho%20uma%20pergunta."}, "head": {"title": "Asgard · O legado de Odin · San Telmo", "desc": "Asgard · O legado de Odin: espaço temático germano-nórdico em San Telmo, Buenos Aires. Runas, hidromel, cerveja artesanal, artesãos e celebrações vikings."}, "E": [["ᚹ", "Harmonização pessoal", "Reconecte-se com sua essência ancestral: respiração, calma e concentração, inspiradas na sabedoria dos antigos povos nórdicos. Horários pelo WhatsApp."], ["ᛚ", "Bebidas lendárias", "Vinho especiado nórdico, aromático, quente e ancestral, e drinks nórdicos exclusivos do Asgard."], ["ᛉ", "Amuletos rúnicos", "Amuletos com runas e símbolos nórdicos como o Vegvísir."], ["ᛒ", "Cerveja artesanal", "Birrenzen, cerveja artesanal de produção local: vermelha estilo Scottish Ale e dourada. Skål!"]], "days": {"Mon": "Segunda", "Tue": "Terça", "Wed": "Quarta", "Thu": "Quinta", "Fri": "Sexta", "Sat": "Sábado", "Sun": "Domingo"}, "closed": "Fechado", "open": "<b>Aberto agora</b> · até as {t}", "opens": "Hoje abrimos às <b>{t}</b>", "closedNow": "Fechado agora · <b>Sex a dom a partir das 12h</b>"}}[L];
+  window.ASG_I = I;
+  document.documentElement.lang = L === "pt" ? "pt-BR" : "en";
+  document.title = I.head.title; const md = document.querySelector('meta[name="description"]'); if (md) md.content = I.head.desc;
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentNode.closest("script,style") ? 2 : 1 });
+  for (let n; (n = w.nextNode()); ) { const t = n.nodeValue.trim(); if (t && I.T[t]) n.nodeValue = n.nodeValue.replace(t, I.T[t]); }
+  document.querySelectorAll("[alt],[title],[aria-label]").forEach((e) => ["alt", "title", "aria-label"].forEach((k) => { const v = e.getAttribute(k); if (v && I.A[v]) e.setAttribute(k, I.A[v]); }));
+  document.querySelectorAll('a[href*="wa.me"]').forEach((a) => { for (const k in I.W) if (a.href.includes(k)) a.href = a.href.replace(k, I.W[k]); });
+})();
+</script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mb = $("#menuBtn"), links = $("#links");
+  mb.addEventListener("click", () => { const o = links.classList.toggle("open"); mb.setAttribute("aria-expanded", String(o)); });
+  links.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => links.classList.remove("open")));
+
+  const E = [["ᚹ", "Armonización personal", "Reconectá con tu esencia ancestral: respiración, calma y concentración, inspiradas en la sabiduría de los antiguos pueblos nórdicos. Turnos por WhatsApp."], ["ᛚ", "Bebidas legendarias", "Vino especiado nórdico, aromático, cálido y ancestral, y tragos nórdicos exclusivos de Asgard."], ["ᛉ", "Amuletos rúnicos", "Amuletos con runas y símbolos nórdicos como el Vegvísir."], ["ᛒ", "Cerveza artesanal", "Birrenzen, cerveza artesanal de producción local: roja estilo Scottish Ale y dorada. ¡Skål!"]];
+  if (window.ASG_I) E.splice(0, E.length, ...window.ASG_I.E);
+  $("#exp").innerHTML = E.map(([r, t, d]) => `<article class="ex"><span class="r" aria-hidden="true">${r}</span><span class="r big" aria-hidden="true">${r}</span><h3>${t}</h3><p>${d}</p></article>`).join("");
+
+  /* ---------- Horarios + abierto ahora (Buenos Aires) ---------- */
+  const H = { Mon: null, Tue: null, Wed: null, Thu: null, Fri: [720, 1260], Sat: [720, 1260], Sun: [720, 1200] };
+  const LI = window.ASG_I, names = LI ? LI.days : { Mon: "Lunes", Tue: "Martes", Wed: "Miércoles", Thu: "Jueves", Fri: "Viernes", Sat: "Sábado", Sun: "Domingo" };
+  const fmt = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+  function status() { const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Argentina/Buenos_Aires", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+    const get = (t) => parts.find((x) => x.type === t).value, wd = get("weekday"), m = (+get("hour") % 24) * 60 + +get("minute"), t = H[wd];
+    $("#hours").innerHTML = Object.keys(H).map((d) => `<dt class="${d === wd ? "today" : ""}">${names[d]}</dt><dd class="${d === wd ? "today" : ""}">${H[d] ? fmt(H[d][0]) + " – " + fmt(H[d][1]) : (LI ? LI.closed : "Cerrado")}</dd>`).join("");
+    const open = t && m >= t[0] && m < t[1], chip = $("#statusChip"); chip.classList.toggle("open", !!open);
+    chip.innerHTML = LI ? (open ? LI.open.replace("{t}", fmt(t[1])) : t && m < t[0] ? LI.opens.replace("{t}", fmt(t[0])) : LI.closedNow) : open ? `<b>Abierto ahora</b> · hasta las ${fmt(t[1])}` : t && m < t[0] ? `Hoy abrimos a las <b>${fmt(t[0])}</b>` : "Cerrado ahora · <b>Vie a Dom desde las 12</b>"; }
+  status(); setInterval(status, 60000);
+
+  /* ---------- Fondo: aurora boreal animada ---------- */
+  const hero = $("#top"), ac = $("#aurora"), ax = ac.getContext("2d"); let stars = [];
+  function aur(now) { const dpr = Math.min(2, devicePixelRatio || 1), w = hero.clientWidth, h = hero.clientHeight;
+    if (ac.width !== Math.round(w * dpr) || ac.height !== Math.round(h * dpr)) { ac.width = Math.round(w * dpr); ac.height = Math.round(h * dpr); stars = Array.from({ length: Math.round(w * h / 2600) }, () => [Math.random() * w, Math.random() * h * .75, Math.random() * 1.3 + .3, Math.random() * 6]); }
+    ax.setTransform(dpr, 0, 0, dpr, 0, 0); ax.clearRect(0, 0, w, h); now = now || 0;
+    for (const [x, y, r, p] of stars) { ax.fillStyle = `rgba(255,255,255,${.3 + .35 * Math.sin(now / 900 + p)})`; ax.beginPath(); ax.arc(x, y, r, 0, 7); ax.fill(); }
+    ax.globalCompositeOperation = "lighter";
+    [["60,230,170", .16, .07, .004, .00025, 0], ["70,190,255", .26, .09, .0055, .00035, 2], ["150,110,255", .34, .1, .007, .00045, 4]].forEach(([col, yy, am, f, sp, ph]) => { const by = h * yy, amp = h * am;
+      for (let x = 0; x < w; x += 4) { const y = by + Math.sin(x * f + now * sp + ph) * amp + Math.sin(x * f * 2.3 - now * sp * 1.7) * amp * .35, len = h * (.17 + .09 * Math.sin(x * .01 + now * .0006 + ph)), g = ax.createLinearGradient(0, y - len, 0, y + len * .2);
+        g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(.75, `rgba(${col},.2)`); g.addColorStop(1, `rgba(${col},0)`); ax.fillStyle = g; ax.fillRect(x, y - len, 4, len * 1.2); } });
+    ax.globalCompositeOperation = "source-over";
+    if (!reduce) requestAnimationFrame(aur); }
+  requestAnimationFrame(aur);
+
+  /* ---------- Intro: Escudos ---------- */
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const el = (scr, tag, cls, css = "") => { const n = document.createElement(tag); n.className = "fxl " + cls; if (css) n.style.cssText = css; scr.append(n); return n; };
+  const reveal = () => { hero.classList.remove("pre"); hero.classList.remove("reveal"); void hero.offsetWidth; hero.classList.add("reveal"); hero.querySelectorAll(".cover").forEach((n) => (n.style.opacity = "0")); };
+  async function shields(scr, tk, o = {}) {
+    const w = scr.clientWidth, h = scr.clientHeight, D = Math.min(w / 2.6, h / 3.4), cols = Math.ceil(w / (D * .78)) + 1, rows = Math.ceil(h / (D * .82)) + 1;
+    const box = el(scr, "div", "sh", `position:absolute;inset:0;z-index:5;pointer-events:none;background:#120c08;transition:background .6s`);
+    const PAL = o.palette || [["#c4161c", "#e8b552"], ["#1f3b73", "#e9e2cf"], ["#2a5a2e", "#e8b552"], ["#e9e2cf", "#7a1a12"], ["#3b2a1c", "#c9a24a"]];
+    const svg = (a, b, i) => `<svg viewBox="0 0 100 100" width="100%" style="display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))"><circle cx="50" cy="50" r="48" fill="${a}" stroke="#4a3320" stroke-width="4"/>${i % 2 ? `<path d="M50 2 L62 50 L50 98 L38 50Z" fill="${b}"/><path d="M2 50 L50 40 L98 50 L50 60Z" fill="${b}" opacity=".9"/>` : `<path d="M50 50 L50 2 A48 48 0 0 1 98 50Z M50 50 L50 98 A48 48 0 0 1 2 50Z" fill="${b}"/>`}<path d="M10 30h80M8 50h84M10 70h80" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/><circle cx="50" cy="50" r="13" fill="#8f949a" stroke="#4a4f55" stroke-width="3"/><circle cx="46" cy="46" r="4" fill="rgba(255,255,255,.5)"/><circle cx="50" cy="50" r="46" fill="none" stroke="#6b5233" stroke-width="2" stroke-dasharray="3 6"/></svg>`;
+    const items = [];
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) { const x = q * D * .78 - D * .3 + (r % 2 ? D * .39 : 0), y = r * D * .82 - D * .3, [a, b] = PAL[(r * 3 + q) % PAL.length], d = document.createElement("div"); const fromLeft = x + D / 2 < w / 2; d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${D}px;transform:translateX(${fromLeft ? -w : w}px) rotate(${fromLeft ? -90 : 90}deg);transition:transform .55s cubic-bezier(.2,.9,.3,1.1)`; d.dataset.side = fromLeft ? -1 : 1; d.innerHTML = svg(a, b, r + q); box.append(d); items.push({ d, r, q, x }); }
+    const cap = el(box, "div", "", `position:absolute;left:0;right:0;top:44%;text-align:center;color:#f3e2b5;opacity:0;transition:opacity .5s;font:${o.font || "900 12cqw Georgia, serif"};letter-spacing:.06em;text-shadow:0 4px 20px rgba(0,0,0,.9), 0 0 2px #000;z-index:2`); cap.innerHTML = o.label || "";
+    await sleep(150);
+    items.sort((a, b) => Math.abs(a.x - w / 2) - Math.abs(b.x - w / 2)).reverse().forEach((it, i) => setTimeout(() => (it.d.style.transform = "none"), i * 18));
+    await sleep(items.length * 18 + 700); cap.style.opacity = 1; await sleep(o.hold || 1100); if (tk.cancelled) return box.remove();
+    reveal(); cap.style.opacity = 0; box.style.background = "transparent";
+    items.forEach((it) => { it.d.style.transition = "transform .8s cubic-bezier(.6,0,.4,1)"; it.d.style.transform = `translateX(${it.d.dataset.side * w}px) rotate(${it.d.dataset.side * 120}deg)`; });
+    await sleep(850); box.remove();
+  }
+  const redo = $("#redo");
+  let token = { cancelled: true };
+  async function play() {
+    token.cancelled = true; const tk = (token = { cancelled: false });
+    hero.querySelectorAll(".fxl, .stage").forEach((n) => n.remove());
+    hero.classList.remove("reveal"); hero.classList.add("pre"); redo.hidden = true;
+    const top = Math.max(0, hero.getBoundingClientRect().top), vis = Math.max(320, Math.min(hero.clientHeight, innerHeight - top));
+    const stage = document.createElement("div"); stage.className = "stage"; stage.style.cssText = `position:absolute;left:0;right:0;top:0;height:${hero.clientHeight}px;z-index:5;pointer-events:none;overflow:hidden;container-type:inline-size`; hero.append(stage);
+    const inner = document.createElement("div"); inner.style.cssText = `position:absolute;left:0;right:0;top:0;height:${vis}px;container-type:inline-size`; stage.append(inner);
+    if (vis < hero.clientHeight) { const cv = document.createElement("div"); cv.className = "cover"; cv.style.cssText = `position:absolute;left:0;right:0;top:${vis}px;bottom:0;background:#120c08;transition:opacity .6s`; stage.append(cv); }
+    await shields(inner, tk, { label: "ASGARD", font: "900 15cqw Cinzel, serif" });
+    stage.remove(); if (!tk.cancelled) redo.hidden = false;
+  }
+  redo.addEventListener("click", play);
+  if (reduce) hero.classList.remove("pre"); else document.fonts.ready.then(play);
+})();
+</script>
+<script>
+/* Efectos v2 */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const RUNES = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ";
+  /* Hyper Text mit Runen: jeder Buchstabe zeigt erst zufällige Runen, dann von links nach rechts den echten Buchstaben */
+  /* Hyper Text mit Runen, ruhiger: Runen wechseln nur alle ~120 ms, Buchstaben behalten ihre Breite (kein Springen),
+     jeder Buchstabe blendet beim Auflösen weich ein, von links nach rechts gestaffelt. */
+  const esc = (c) => c.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  function scramble(el, ms = 1700) { if (reduce || el.dataset.done) return; el.dataset.done = 1; const txt = el.textContent; el.setAttribute("aria-label", txt);
+    el.innerHTML = txt.split(/(\s+)/).map((w) => /^\s+$/.test(w) || !w ? w : `<span class="sw" aria-hidden="true">${[...w].map((c) => `<span class="sc">${esc(c)}</span>`).join("")}</span>`).join("");
+    const sp = [...el.querySelectorAll(".sc")], n = sp.length; sp.forEach((x) => (x.style.width = x.getBoundingClientRect().width + "px"));
+    const fin = sp.map((x) => x.textContent), at = sp.map((_, i) => 200 + (i / Math.max(1, n - 1)) * ms * .8 + Math.random() * 120);
+    const rune = () => RUNES[(Math.random() * RUNES.length) | 0];
+    sp.forEach((x) => { if (/[A-Za-zÀ-ÿ0-9]/.test(x.textContent)) { x.textContent = rune(); x.classList.add("rn"); } });
+    const t0 = performance.now(); let last = 0;
+    const step = (now) => { const t = now - t0, tick = t - last > 120; if (tick) last = t; let open = 0;
+      sp.forEach((x, i) => { if (!x.classList.contains("rn")) return; if (t >= at[i]) { x.textContent = fin[i]; x.classList.remove("rn"); x.classList.add("ok"); } else { open++; if (tick && Math.random() < .6) x.textContent = rune(); } });
+      if (open) requestAnimationFrame(step); else setTimeout(() => { el.textContent = txt; el.removeAttribute("aria-label"); }, 500); };
+    requestAnimationFrame(step); }
+  const hero = document.getElementById("top"), h1 = hero.querySelector("h1");
+  const watch = new MutationObserver(() => { if (hero.classList.contains("reveal")) { scramble(h1, 1500); watch.disconnect(); } });
+  watch.observe(hero, { attributes: true, attributeFilter: ["class"] });
+  if (!hero.classList.contains("pre")) scramble(h1, 1500);
+  /* Blur Fade + Scramble der Überschriften beim Scrollen */
+  const targets = document.querySelectorAll(".ex, .pr, .ev, .store, .insta, .thor, .feast, .game, .buy, .visit .card, .skal");
+  targets.forEach((n) => n.classList.add("bf"));
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const t = e.target;
+      if (t.tagName === "H2") scramble(t); else t.classList.add("in"); io.unobserve(t); }), { threshold: .15 }) : null;
+  const all = [...targets, ...document.querySelectorAll("section:not(.hero) h2")];
+  all.forEach((n) => (io ? io.observe(n) : n.classList.add("in")));
+  /* Magic Card Spotlight */
+  document.querySelectorAll(".ex, .pr, .ev").forEach((c) => c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }));
+})();
+</script>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden><button class="x" type="button" aria-label="Cerrar">✕</button><button class="pv" type="button" aria-label="Anterior">‹</button><button class="nx" type="button" aria-label="Siguiente">›</button><figure><img alt=""><figcaption></figcaption></figure></div>
+<script>
+/* Lightbox: Bilder per Klick vergrößern */
+(() => {
+  const lb = document.getElementById("lb"), big = lb.querySelector("img"), cap = lb.querySelector("figcaption");
+  const imgs = [...document.querySelectorAll("section img:not(.qr)")]; let i = 0, last = null;
+  const show = (n) => { i = (n + imgs.length) % imgs.length; const im = imgs[i]; big.src = im.currentSrc || im.src; big.alt = im.alt; cap.textContent = im.alt; big.style.animation = "none"; void big.offsetWidth; big.style.animation = ""; };
+  const open = (n) => { last = document.activeElement; show(n); lb.hidden = false; lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.querySelector(".x").focus(); };
+  const close = () => { lb.classList.remove("open"); lb.hidden = true; document.body.style.overflow = ""; if (last) last.focus(); };
+  imgs.forEach((im, n) => { im.classList.add("zoomable"); im.tabIndex = 0; im.setAttribute("role", "button");
+    im.addEventListener("click", () => open(n)); im.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(n); } }); });
+  lb.querySelector(".x").addEventListener("click", close);
+  lb.querySelector(".pv").addEventListener("click", (e) => { e.stopPropagation(); show(i - 1); });
+  lb.querySelector(".nx").addEventListener("click", (e) => { e.stopPropagation(); show(i + 1); });
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.tagName === "FIGURE") close(); });
+  addEventListener("keydown", (e) => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
+  let sx = null; lb.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+  lb.addEventListener("touchend", (e) => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(i + (d < 0 ? 1 : -1)); sx = null; });
+  const L = document.documentElement.lang;
+  if (L.startsWith("en")) { lb.setAttribute("aria-label", "Enlarged image"); lb.querySelector(".x").setAttribute("aria-label", "Close"); lb.querySelector(".pv").setAttribute("aria-label", "Previous"); lb.querySelector(".nx").setAttribute("aria-label", "Next"); }
+  if (L.startsWith("pt")) { lb.setAttribute("aria-label", "Imagem ampliada"); lb.querySelector(".x").setAttribute("aria-label", "Fechar"); lb.querySelector(".pv").setAttribute("aria-label", "Anterior"); lb.querySelector(".nx").setAttribute("aria-label", "Próxima"); }
+})();
+</script>
+</body>
+</html>
