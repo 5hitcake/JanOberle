@@ -124,6 +124,10 @@ nav.links a:hover { color: var(--blue); }
 @media (max-width: 520px) { .space { grid-template-columns: 1fr; } }
 /* Gallery placeholders */
 .gal { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.gal figure { margin: 0; position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1; background: #e8e0cf; }
+.gal img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.gal figure:hover img { transform: scale(1.05); }
+.gal figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 12px 10px; font: 700 13px var(--f-ui); color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.6)); }
 .ph { aspect-ratio: 1; border-radius: 16px; display: grid; place-items: center; text-align: center; padding: 14px; font: 500 13px var(--f-ui); color: var(--muted); background: repeating-linear-gradient(135deg, #ece5d6 0 12px, #f3ede1 12px 24px); border: 1px dashed rgba(44,93,143,.3); }
 .ph b { display: block; font: 800 20px var(--f-d); color: var(--blue-d); margin-bottom: 4px; }
 @media (max-width: 720px) { .gal { grid-template-columns: repeat(2, minmax(0,1fr)); } }
@@ -219,7 +223,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <ul><li><span><b>Onigiri ×2 miso set</b><small>ごはん · rice</small></span></li><li><span><b>Sometimes special</b><small>Ask what's on today</small></span></li><li><span><b>Tokyo azuki toast</b><small>パン · bread</small></span></li><li><span><b>Hong Kong French toast</b></span></li><li><span><b>Laputa toast</b><small>with salad</small></span></li></ul>
         <div class="adds"><span>☕ Free coffee on weekdays</span></div></div>
       <div class="card c4 bf"><div class="jp">Weekends</div><h3>Teishoku</h3>
-        <ul><li><span><b>Weekend teishoku</b><small>Japanese set meal with rice, miso and sides</small></span><span class="p">$ —</span></li></ul></div>
+        <ul><li><span><b>Weekend teishoku</b><small>Rotating plates like karaage, grilled saba or katsu, with rice and sides</small></span><span class="p">$ —</span></li></ul></div>
       <div class="card c4 bf"><div class="jp">Homemade</div><h3>Shokupan</h3>
         <ul><li><span><b>Matsu's shokupan</b><small>Japanese milk bread, baked in-house for the toasts and sandwiches</small></span></li></ul></div>
       <div class="card c4 bf"><div class="jp">Sweet &amp; drinks</div><h3>Something else</h3>
@@ -257,8 +261,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <section class="block" style="padding-top:0" id="photos">
   <div class="wrap">
     <div class="head bf"><div><div class="kicker">On Instagram</div><h2>Fresh off the teppan</h2></div><p>Your latest posts from @papirica_cafe would show up here, so the site always looks like this week.</p></div>
-    <div class="gal bf"><div class="ph"><span><b>Okonomiyaki</b>your photo</span></div><div class="ph"><span><b>Laputa toast</b>your photo</span></div><div class="ph"><span><b>The courtyard</b>your photo</span></div><div class="ph"><span><b>Onigiri</b>your photo</span></div></div>
-    <p class="note">Placeholders. We'd use your own photos from Instagram.</p>
+    <div class="gal bf"><figure><img src="img/laputa-toast.webp" alt="Laputa toast: fried egg on thick toast with salad" width="720" height="720" loading="lazy"><figcaption>Laputa toast</figcaption></figure><figure><img src="img/hk-french-toast.webp" alt="Hong Kong French toast with butter and syrup" width="720" height="720" loading="lazy"><figcaption>Hong Kong French toast</figcaption></figure><figure><img src="img/azuki-toast.webp" alt="Tokyo azuki toast with red bean paste" width="720" height="720" loading="lazy"><figcaption>Tokyo azuki toast</figcaption></figure><figure><img src="img/karaage.webp" alt="Fried chicken with leek sauce, rice and salad" width="720" height="720" loading="lazy"><figcaption>Weekend teishoku</figcaption></figure><figure><img src="img/saba.webp" alt="Grilled mackerel plate with rice, salad and noodles" width="720" height="720" loading="lazy"><figcaption>Weekend teishoku</figcaption></figure><figure><img src="img/katsu.webp" alt="Crumbed cutlet with tartare sauce and rice" width="720" height="720" loading="lazy"><figcaption>Weekend teishoku</figcaption></figure><figure><img src="img/chashu.webp" alt="Braised pork with two fried eggs and rice" width="720" height="720" loading="lazy"><figcaption>Weekend teishoku</figcaption></figure><figure><img src="img/tamagoyaki.webp" alt="Japanese rolled omelette on a wooden board" width="720" height="720" loading="lazy"><figcaption>Tamagoyaki</figcaption></figure></div>
+    <p class="note">Photos from @papirica_cafe. On the real site, new posts would appear here automatically.</p>
   </div>
 </section>
 
