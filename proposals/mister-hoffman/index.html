@@ -109,45 +109,15 @@ section { padding: 84px 0; }
 footer { padding: 40px 0 110px; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 .wa { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 50; display: flex; align-items: center; gap: 8px; background: #1f9d55; color: #fff; text-decoration: none; font: 700 15px var(--f-ui); padding: 13px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
 .redo { position: absolute; right: 18px; top: 14px; font: 500 13px var(--f-ui); background: var(--card); border: 1px solid var(--line); color: var(--soft); border-radius: 999px; padding: 6px 12px; cursor: pointer; z-index: 5; }
-/* Intro */
-#intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; cursor: pointer; transition: opacity .7s; }
-#intro.out { opacity: 0; pointer-events: none; }
-#intro svg { width: min(80vw, 420px); overflow: visible; }
-#intro .cup { transform-origin: 200px 200px; animation: pop .8s cubic-bezier(.2,1.4,.4,1) both; }
-#intro .crema { transform-origin: 200px 200px; animation: fill 1s .5s ease-out both; }
-#intro .art { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 1.6s 1.3s ease-in-out forwards; }
-#intro .st { opacity: 0; animation: steam 2.4s 2.2s ease-in-out infinite; }
-#intro .st2 { animation-delay: 2.7s; } #intro .st3 { animation-delay: 3.1s; }
-#intro .word { opacity: 0; transform: translateY(14px); animation: up .8s 3s ease-out forwards; }
-#intro .sub { opacity: 0; animation: up .8s 3.4s ease-out forwards; }
-@keyframes pop { from { transform: scale(.4) rotate(-20deg); opacity: 0; } }
-@keyframes fill { from { transform: scale(0); } }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes steam { 0% { opacity: 0; transform: translateY(10px); } 40% { opacity: .6; } 100% { opacity: 0; transform: translateY(-40px); } }
-@keyframes up { to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { #intro { display: none; } }
+/* Intro (Canvas): Kachelwelle, Partikel-Kaffee -> Tasse -> Schriftzug -> MH-Monogramm -> Foto-Ring -> Zoom */
+#fx { position: fixed; inset: 0; z-index: 100; cursor: pointer; transition: opacity .6s; }
+#fx.out { opacity: 0; pointer-events: none; }
+.skip { position: fixed; z-index: 101; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); color: rgba(255,255,255,.55); font: 500 12px var(--f-ui); letter-spacing: .2em; text-transform: uppercase; pointer-events: none; transition: opacity .4s; }
+.hero .wrap > * { transition: opacity .8s, transform .8s; }
+body.pre .hero .wrap > * { opacity: 0; transform: translateY(24px); }
 </style>
 </head>
 <body>
-<div id="intro" class="pattern" role="presentation" aria-hidden="true">
-  <svg viewBox="0 0 400 600">
-    <g class="st"><path d="M165 60 q-14 -20 0 -40 q14 -20 0 -40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
-    <g class="st st2"><path d="M200 54 q-14 -20 0 -40 q14 -20 0 -40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
-    <g class="st st3"><path d="M235 60 q-14 -20 0 -40 q14 -20 0 -40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
-    <g class="cup">
-      <circle cx="200" cy="212" r="150" fill="#0d2a1d" opacity=".5"/>
-      <path d="M335 165 q65 0 65 45 q0 45 -65 45" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
-      <circle cx="200" cy="200" r="150" fill="#fff"/>
-      <circle cx="200" cy="200" r="118" fill="#6b4226"/>
-      <circle class="crema" cx="200" cy="200" r="112" fill="#a8744a"/>
-      <path class="art" d="M200 285 C150 245 120 215 135 180 C148 150 185 152 200 185 C215 152 252 150 265 180 C280 215 250 245 200 285 Z M200 285 L200 120" fill="none" stroke="#fdf3e7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <text class="word" x="200" y="440" text-anchor="middle" font-family="'Alfa Slab One', Georgia, serif" font-size="58" fill="#fff">MISTER</text>
-    <text class="word" x="200" y="500" text-anchor="middle" font-family="'Alfa Slab One', Georgia, serif" font-size="58" fill="#fff">HOFFMAN</text>
-    <text class="sub" x="200" y="535" text-anchor="middle" font-family="'DM Sans', system-ui" font-weight="700" font-size="15" letter-spacing="8" fill="#a9c9b8">3042</text>
-  </svg>
-</div>
-
 <div class="bar"><b>Design proposal</b> for Mister Hoffman · not the official website<br>Made by <a href="https://5hitcake.github.io/JanOberle/">Jota Labs</a></div>
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#1d5a3e"/><ellipse cx="38" cy="36" rx="25" ry="17" fill="#fff"/><ellipse cx="64" cy="64" rx="19" ry="19" fill="#fff"/><text x="38" y="47" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="30" fill="#1d5a3e">M</text><text x="64" y="75" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="28" fill="#1d5a3e">H</text></svg><span>Mister<br>Hoffman<small>3042</small></span></a>
@@ -242,10 +212,103 @@ footer { padding: 40px 0 110px; text-align: center; color: var(--muted); font-si
   const st = document.getElementById("status");
   if (now) { const h = (H.find(([d]) => d === now.d) || [])[1]; const open = h && now.t >= h[0] && now.t < h[1]; st.classList.toggle("open", !!open); st.lastElementChild.textContent = open ? "Open now · until " + fmt(h[1]) : "Closed right now"; }
   else st.lastElementChild.textContent = "See hours below";
-  let intro = document.getElementById("intro"), t;
-  const arm = (el) => { const hide = () => el.classList.add("out"); el.addEventListener("click", hide); t = setTimeout(hide, 5000); };
-  arm(intro); addEventListener("keydown", (e) => e.key === "Escape" && intro.classList.add("out"));
-  document.getElementById("redo").addEventListener("click", () => { clearTimeout(t); const c = intro.cloneNode(true); c.classList.remove("out"); intro.replaceWith(c); intro = c; arm(c); });
+  /* ---------- Intro ---------- */
+  const IMGS = ["avo-toast", "french-toast", "fish-tacos", "matcha", "waffles", "iced-cocoa", "runny-yolk"].map((n) => { const i = new Image(); i.src = "img/" + n + ".webp"; return i; });
+  let job = null;
+  const rnd = (a, b) => a + Math.random() * (b - a), cl = (v) => Math.max(0, Math.min(1, v));
+  const eio = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2), eo = (k) => 1 - Math.pow(1 - k, 3);
+  function stop() { if (!job) return; job.dead = true; const { c, sk } = job; job = null; document.body.classList.remove("pre"); c.classList.add("out"); sk.style.opacity = 0; setTimeout(() => { c.remove(); sk.remove(); }, 650); }
+  async function intro() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    stop(); document.body.classList.add("pre"); scrollTo(0, 0);
+    const c = document.createElement("canvas"); c.id = "fx"; const sk = document.createElement("div"); sk.className = "skip"; sk.textContent = "tap to skip";
+    document.body.append(c, sk); const me = (job = { c, sk, dead: false }); c.addEventListener("click", stop);
+    await Promise.race([document.fonts.load('60px "Alfa Slab One"'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
+    if (me.dead) return;
+    const w = innerWidth, h = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    c.width = w * dpr; c.height = h * dpr; c.style.width = w + "px"; c.style.height = h + "px";
+    const x = c.getContext("2d"); x.scale(dpr, dpr);
+    const cx = w / 2, cy = h / 2, S = Math.min(w * .92, h * .62), N = w * h > 600000 ? 3200 : 2600, PS = Math.max(2.2, Math.sqrt(Math.PI * (S * .42) ** 2 / N) * .95);
+    // sample a drawn shape into N target points with colours
+    const off = document.createElement("canvas"); off.width = w; off.height = h; const o = off.getContext("2d", { willReadFrequently: true });
+    const sample = (draw) => { o.clearRect(0, 0, w, h); draw(o); const d = o.getImageData(0, 0, w, h).data, pts = [];
+      for (let yy = 0; yy < h; yy += 3) for (let xx = 0; xx < w; xx += 3) { const i = (yy * w + xx) * 4; if (d[i + 3] > 140) pts.push([xx, yy, d[i], d[i + 1], d[i + 2]]); }
+      for (let i = pts.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
+      return Array.from({ length: N }, (_, i) => pts[i % Math.max(1, pts.length)] || [cx, cy, 255, 255, 255]); };
+    const cup = sample((g) => { const r = S * .42;
+      g.strokeStyle = "#fff"; g.lineWidth = S * .07; g.beginPath(); g.arc(cx + r * 1.08, cy, r * .32, -1.2, 1.2); g.stroke();
+      g.fillStyle = "#fff"; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+      g.fillStyle = "#5e3a22"; g.beginPath(); g.arc(cx, cy, r * .8, 0, 7); g.fill();
+      g.fillStyle = "#b07b4e"; g.beginPath(); g.arc(cx, cy, r * .74, 0, 7); g.fill();
+      g.fillStyle = "#fbf0e2"; g.beginPath(); const hs = r * .5, hx = cx, hy = cy - hs * .15;
+      g.moveTo(hx, hy + hs * .85); g.bezierCurveTo(hx - hs * 1.25, hy + hs * .05, hx - hs * .75, hy - hs * .95, hx, hy - hs * .3); g.bezierCurveTo(hx + hs * .75, hy - hs * .95, hx + hs * 1.25, hy + hs * .05, hx, hy + hs * .85); g.fill(); });
+    const fs = Math.min(w * .15, h * .11, 128);
+    const word = sample((g) => { g.fillStyle = "#f4efe1"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `${fs}px "Alfa Slab One", Georgia, serif`;
+      g.fillText("MISTER", cx, cy - fs * .55); g.fillText("HOFFMAN", cx, cy + fs * .5); g.fillStyle = "#a9c9b8"; g.font = `700 ${fs * .34}px "DM Sans", system-ui`; g.fillText("3 0 4 2", cx, cy + fs * 1.4); });
+    const mono = sample((g) => { const r = S * .42; g.fillStyle = "#4fa77b"; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+      g.fillStyle = "#fff"; g.beginPath(); g.ellipse(cx - r * .24, cy - r * .28, r * .5, r * .34, 0, 0, 7); g.fill(); g.beginPath(); g.arc(cx + r * .28, cy + r * .28, r * .38, 0, 7); g.fill();
+      g.fillStyle = "#1d5a3e"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `${r * .55}px "Alfa Slab One", Georgia, serif`; g.fillText("M", cx - r * .24, cy - r * .25); g.font = `${r * .5}px "Alfa Slab One", Georgia, serif`; g.fillText("H", cx + r * .28, cy + r * .31); });
+    // particles
+    const P = Array.from({ length: N }, (_, i) => ({ x: cx + rnd(-1, 1) * S * .05, y: -rnd(20, h * .9), r: cup[i][2], g: cup[i][3], b: cup[i][4], s: PS * rnd(.75, 1.25), fx: 0, fy: 0, fr: 0, fg: 0, fb: 0, d: 0, vx: 0, vy: 0 }));
+    const maxd = Math.hypot(S, S) * .5;
+    const phases = [
+      { t: .35, dur: 1.05, tg: cup, sw: 1.6, delay: (i) => cl(Math.hypot(cup[i][0] - cx, cup[i][1] - cy) / maxd) * .9 + rnd(0, .25) },
+      { t: 2.75, dur: .85, tg: word, sw: -1.1, delay: () => rnd(0, .35) },
+      { t: 4.45, dur: .8, tg: mono, sw: 1.3, delay: () => rnd(0, .3) } ];
+    let ph = -1;
+    const T0 = performance.now(), FLASH = 5.45, BURST = 5.65, ZOOM = 6.9, END = 7.6;
+    const ring = IMGS.map((im, i) => ({ im, a: (i / IMGS.length) * Math.PI * 2 - Math.PI / 2, rot: rnd(-.25, .25) }));
+    const tile = 64, cols = Math.ceil(w / tile) + 1, rows = Math.ceil(h / tile) + 1;
+    const frame = (now) => { if (me.dead) return; const t = (now - T0) / 1000;
+      // phase switching: remember where each particle is
+      const np = phases.findLastIndex ? phases.findLastIndex((p) => t >= p.t) : phases.map((p) => t >= p.t).lastIndexOf(true);
+      if (np !== ph) { ph = np; const p = phases[ph]; P.forEach((q, i) => { q.fx = q.x; q.fy = q.y; q.fr = q.r; q.fg = q.g; q.fb = q.b; q.d = p.delay(i); }); }
+      // background + tile wave
+      x.setTransform(dpr, 0, 0, dpr, 0, 0); const zoom = t > ZOOM ? 1 + eio(cl((t - ZOOM) / (END - ZOOM))) * 2.2 : 1;
+      x.fillStyle = "#16472f"; x.fillRect(0, 0, w, h);
+      x.translate(cx, cy); x.scale(zoom, zoom); x.translate(-cx, -cy);
+      x.strokeStyle = "rgba(255,255,255,.09)"; x.lineWidth = 6;
+      for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) { const tx = q * tile, ty = r * tile, k = eo(cl((t - Math.hypot(tx + tile / 2 - cx, ty + tile / 2 - cy) / Math.max(w, h) * 1.1) / .5)); if (!k) continue;
+        x.save(); x.translate(tx + tile / 2, ty + tile / 2); x.rotate((1 - k) * 1.6); x.scale(k, k); x.beginPath(); const m = tile / 2;
+        x.moveTo(-m, -m); x.quadraticCurveTo(0, 0, -m, m); x.moveTo(m, -m); x.quadraticCurveTo(0, 0, m, m); x.moveTo(-m, -m); x.quadraticCurveTo(0, 0, m, -m); x.moveTo(-m, m); x.quadraticCurveTo(0, 0, m, m); x.stroke(); x.restore(); }
+      // glow behind shapes
+      const gl = x.createRadialGradient(cx, cy, 0, cx, cy, S * .7); gl.addColorStop(0, "rgba(169,201,184,.22)"); gl.addColorStop(1, "rgba(169,201,184,0)"); x.fillStyle = gl; x.fillRect(0, 0, w, h);
+      // particles
+      const burst = t > BURST ? t - BURST : 0;
+      if (ph >= 0) { const p = phases[ph]; const fade = burst ? Math.max(0, 1 - burst / 1.1) : 1;
+        x.globalAlpha = fade;
+        for (let i = 0; i < N; i++) { const q = P[i], T = p.tg[i];
+          let k = cl((t - p.t - q.d) / p.dur), e = eio(k);
+          const ang = (1 - e) * p.sw * (k > 0 ? 1 : 0), fx = q.fx - cx, fy = q.fy - cy, tx = T[0] - cx, ty = T[1] - cy;
+          const lx = fx + (tx - fx) * e, ly = fy + (ty - fy) * e, ca = Math.cos(ang), sa = Math.sin(ang);
+          q.x = cx + lx * ca - ly * sa; q.y = cy + lx * sa + ly * ca;
+          q.r = q.fr + (T[2] - q.fr) * e; q.g = q.fg + (T[3] - q.fg) * e; q.b = q.fb + (T[4] - q.fb) * e;
+          let px = q.x, py = q.y;
+          if (k >= 1 && !burst) { px += Math.sin(t * 3 + i) * .6; py += Math.cos(t * 2.6 + i * 1.3) * .6; }
+          if (burst) { if (!q.vx && !q.vy) { const a = Math.atan2(q.y - cy, q.x - cx) + rnd(-.3, .3), v = rnd(200, 900); q.vx = Math.cos(a) * v; q.vy = Math.sin(a) * v; } px += q.vx * burst + 0; py += q.vy * burst + 260 * burst * burst; }
+          x.fillStyle = `rgb(${q.r | 0},${q.g | 0},${q.b | 0})`; x.fillRect(px, py, q.s, q.s); }
+        x.globalAlpha = 1; }
+      // photo ring
+      if (burst) { const k = eo(cl(burst / .9)), R = S * .78 * k, sz = S * .34 * (.3 + .7 * k);
+        ring.forEach((p, i) => { if (!p.im.complete || !p.im.naturalWidth) return; const a = p.a + (1 - k) * 2 + t * .15;
+          x.save(); x.translate(cx + Math.cos(a) * R, cy + Math.sin(a) * R * .85); x.rotate(p.rot * k); x.globalAlpha = cl(burst / .3);
+          x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 24; x.fillStyle = "#fff"; x.beginPath(); x.roundRect(-sz / 2 - 5, -sz / 2 - 5, sz + 10, sz + 10, 14); x.fill(); x.shadowBlur = 0;
+          x.beginPath(); x.roundRect(-sz / 2, -sz / 2, sz, sz, 10); x.clip(); x.drawImage(p.im, -sz / 2, -sz / 2, sz, sz); x.restore(); });
+        // logo stays in the middle of the ring
+        const a2 = cl((burst - .2) / .5); x.globalAlpha = a2; x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle";
+        const f2 = Math.min(w * .1, 76); x.font = `${f2}px "Alfa Slab One", Georgia, serif`; x.fillText("MISTER", cx, cy - f2 * .5); x.fillText("HOFFMAN", cx, cy + f2 * .48);
+        x.fillStyle = "#a9c9b8"; x.font = `700 ${f2 * .24}px "DM Sans", system-ui`; x.fillText("3 0 4 2", cx, cy + f2 * 1.25); x.globalAlpha = 1; }
+      // flash when the monogram lands
+      const fl = t > FLASH ? Math.max(0, 1 - (t - FLASH) / .45) : 0; if (fl) { x.setTransform(dpr, 0, 0, dpr, 0, 0); x.fillStyle = `rgba(255,255,255,${fl * .85})`; x.fillRect(0, 0, w, h); }
+      if (t > ZOOM + .15) { document.body.classList.remove("pre"); }
+      if (t >= END) { x.setTransform(dpr, 0, 0, dpr, 0, 0); return stop(); }
+      c.style.opacity = t > ZOOM ? String(1 - eio(cl((t - ZOOM) / (END - ZOOM)))) : "1";
+      requestAnimationFrame(frame); };
+    requestAnimationFrame(frame);
+  }
+  addEventListener("keydown", (e) => e.key === "Escape" && stop());
+  document.getElementById("redo").addEventListener("click", intro);
+  intro();
 })();
 </script>
 </body>
