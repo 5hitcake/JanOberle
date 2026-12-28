@@ -228,14 +228,15 @@ body.pre .hero .wrap > * { opacity: 0; transform: translateY(24px); }
     const w = innerWidth, h = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
     c.width = w * dpr; c.height = h * dpr; c.style.width = w + "px"; c.style.height = h + "px";
     const x = c.getContext("2d"); x.scale(dpr, dpr);
-    const cx = w / 2, cy = h / 2, S = Math.min(w * .92, h * .62), N = w * h > 600000 ? 3200 : 2600, PS = Math.max(2.2, Math.sqrt(Math.PI * (S * .42) ** 2 / N) * .95);
+    const cx = w / 2, cy = h / 2, S = Math.min(w * .92, h * .62), N = w * h > 600000 ? 3600 : 3000, PS = Math.max(2, Math.sqrt(Math.PI * (S * .42) ** 2 / N) * .9);
     // sample a drawn shape into N target points with colours
     const off = document.createElement("canvas"); off.width = w; off.height = h; const o = off.getContext("2d", { willReadFrequently: true });
     const sample = (draw) => { o.clearRect(0, 0, w, h); draw(o); const d = o.getImageData(0, 0, w, h).data, pts = [];
       for (let yy = 0; yy < h; yy += 3) for (let xx = 0; xx < w; xx += 3) { const i = (yy * w + xx) * 4; if (d[i + 3] > 140) pts.push([xx, yy, d[i], d[i + 1], d[i + 2]]); }
       for (let i = pts.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
-      return Array.from({ length: N }, (_, i) => pts[i % Math.max(1, pts.length)] || [cx, cy, 255, 255, 255]); };
-    const cup = sample((g) => { const r = S * .42;
+      const out = Array.from({ length: N }, (_, i) => pts[i % Math.max(1, pts.length)] || [cx, cy, 255, 255, 255]);
+      const im = document.createElement("canvas"); im.width = w * dpr; im.height = h * dpr; const ig = im.getContext("2d"); ig.scale(dpr, dpr); draw(ig); out.img = im; return out; };
+    const cup = sample((g) => { const r = S * .37, cx = w / 2 - r * .16;
       g.strokeStyle = "#fff"; g.lineWidth = S * .07; g.beginPath(); g.arc(cx + r * 1.08, cy, r * .32, -1.2, 1.2); g.stroke();
       g.fillStyle = "#fff"; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
       g.fillStyle = "#5e3a22"; g.beginPath(); g.arc(cx, cy, r * .8, 0, 7); g.fill();
@@ -244,7 +245,7 @@ body.pre .hero .wrap > * { opacity: 0; transform: translateY(24px); }
       g.moveTo(hx, hy + hs * .85); g.bezierCurveTo(hx - hs * 1.25, hy + hs * .05, hx - hs * .75, hy - hs * .95, hx, hy - hs * .3); g.bezierCurveTo(hx + hs * .75, hy - hs * .95, hx + hs * 1.25, hy + hs * .05, hx, hy + hs * .85); g.fill(); });
     const fs = Math.min(w * .15, h * .11, 128);
     const word = sample((g) => { g.fillStyle = "#f4efe1"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `${fs}px "Alfa Slab One", Georgia, serif`;
-      g.fillText("MISTER", cx, cy - fs * .55); g.fillText("HOFFMAN", cx, cy + fs * .5); g.fillStyle = "#a9c9b8"; g.font = `700 ${fs * .34}px "DM Sans", system-ui`; g.fillText("3 0 4 2", cx, cy + fs * 1.4); });
+      g.fillText("MISTER", cx, cy - fs * .55); g.fillText("HOFFMAN", cx, cy + fs * .5) });
     const mono = sample((g) => { const r = S * .42; g.fillStyle = "#4fa77b"; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
       g.fillStyle = "#fff"; g.beginPath(); g.ellipse(cx - r * .24, cy - r * .28, r * .5, r * .34, 0, 0, 7); g.fill(); g.beginPath(); g.arc(cx + r * .28, cy + r * .28, r * .38, 0, 7); g.fill();
       g.fillStyle = "#1d5a3e"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `${r * .55}px "Alfa Slab One", Georgia, serif`; g.fillText("M", cx - r * .24, cy - r * .25); g.font = `${r * .5}px "Alfa Slab One", Georgia, serif`; g.fillText("H", cx + r * .28, cy + r * .31); });
@@ -252,9 +253,9 @@ body.pre .hero .wrap > * { opacity: 0; transform: translateY(24px); }
     const P = Array.from({ length: N }, (_, i) => ({ x: cx + rnd(-1, 1) * S * .05, y: -rnd(20, h * .9), r: cup[i][2], g: cup[i][3], b: cup[i][4], s: PS * rnd(.75, 1.25), fx: 0, fy: 0, fr: 0, fg: 0, fb: 0, d: 0, vx: 0, vy: 0 }));
     const maxd = Math.hypot(S, S) * .5;
     const phases = [
-      { t: .35, dur: 1.05, tg: cup, sw: 1.6, delay: (i) => cl(Math.hypot(cup[i][0] - cx, cup[i][1] - cy) / maxd) * .9 + rnd(0, .25) },
-      { t: 2.75, dur: .85, tg: word, sw: -1.1, delay: () => rnd(0, .35) },
-      { t: 4.45, dur: .8, tg: mono, sw: 1.3, delay: () => rnd(0, .3) } ];
+      { t: .35, dur: 1.05, md: 1.15, tg: cup, sw: 1.6, delay: (i) => cl(Math.hypot(cup[i][0] - cx, cup[i][1] - cy) / maxd) * .9 + rnd(0, .25) },
+      { t: 2.75, dur: .85, md: .35, tg: word, sw: -1.1, delay: () => rnd(0, .35) },
+      { t: 4.45, dur: .8, md: .3, tg: mono, sw: 1.3, delay: () => rnd(0, .3) } ];
     let ph = -1;
     const T0 = performance.now(), FLASH = 5.45, BURST = 5.65, ZOOM = 6.9, END = 7.6;
     const ring = IMGS.map((im, i) => ({ im, a: (i / IMGS.length) * Math.PI * 2 - Math.PI / 2, rot: rnd(-.25, .25) }));
@@ -276,7 +277,9 @@ body.pre .hero .wrap > * { opacity: 0; transform: translateY(24px); }
       // particles
       const burst = t > BURST ? t - BURST : 0;
       if (ph >= 0) { const p = phases[ph]; const fade = burst ? Math.max(0, 1 - burst / 1.1) : 1;
-        x.globalAlpha = fade;
+        const nextT = ph < phases.length - 1 ? phases[ph + 1].t : BURST;
+        const crisp = Math.min(cl((t - (p.t + p.dur + p.md * .7)) / .35), cl((nextT - t) / .15)) * fade;
+        x.globalAlpha = fade * (1 - crisp);
         for (let i = 0; i < N; i++) { const q = P[i], T = p.tg[i];
           let k = cl((t - p.t - q.d) / p.dur), e = eio(k);
           const ang = (1 - e) * p.sw * (k > 0 ? 1 : 0), fx = q.fx - cx, fy = q.fy - cy, tx = T[0] - cx, ty = T[1] - cy;
@@ -287,6 +290,8 @@ body.pre .hero .wrap > * { opacity: 0; transform: translateY(24px); }
           if (k >= 1 && !burst) { px += Math.sin(t * 3 + i) * .6; py += Math.cos(t * 2.6 + i * 1.3) * .6; }
           if (burst) { if (!q.vx && !q.vy) { const a = Math.atan2(q.y - cy, q.x - cx) + rnd(-.3, .3), v = rnd(200, 900); q.vx = Math.cos(a) * v; q.vy = Math.sin(a) * v; } px += q.vx * burst + 0; py += q.vy * burst + 260 * burst * burst; }
           x.fillStyle = `rgb(${q.r | 0},${q.g | 0},${q.b | 0})`; x.fillRect(px, py, q.s, q.s); }
+        // once the particles have settled, the crisp shape fades in on top of them
+        if (crisp > 0) { x.globalAlpha = crisp; x.drawImage(p.tg.img, 0, 0, w, h); }
         x.globalAlpha = 1; }
       // photo ring
       if (burst) { const k = eo(cl(burst / .9)), R = S * .78 * k, sz = S * .34 * (.3 + .7 * k);
