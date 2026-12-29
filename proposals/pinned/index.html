@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Pinned Coffee · Rankins Lane · Website proposal</title>
+<meta name="description" content="A website proposal for Pinned Coffee, Rankins Lane, Melbourne. By Jota Labs, not the official website.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='24' r='16' fill='%23d8322b'/%3E%3Cpath d='M32 38v22' stroke='%23333' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono&display=swap">
+<style>
+/* Jota Labs Vorschlag: Pinned Coffee (Rankins Lane, CBD). Motto "Pin us on your notes".
+   Stil: Backstein, warmes Holz der Fenster-Theke, schwarze Bubble-Schrift, rote Pinnnadel, Bon-Zettel.
+   Intro (Canvas): Rollladen der kleinen Fensterbar geht hoch, Bons fliegen raus und werden an die Wand gepinnt,
+   große Karte schwingt rein, Pin, "Pinned Coffee" ploppt auf, Zoom in die Seite. */
+:root { --bg: #f4ede1; --paper: #fffaf0; --ink: #1c1714; --soft: #4f4640; --muted: #8a7f74; --brick: #8b3f2c; --timber: #c97b3c; --orange: #e8781e; --pin: #d8322b; --line: rgba(28,23,20,.12); --card: #fffaf0; --nav-bg: rgba(244,237,225,.92);
+  --disp: "Bagel Fat One", system-ui, sans-serif; --hand: "Caveat", cursive; --ui: "DM Sans", system-ui, sans-serif; --mono: "Space Mono", ui-monospace, monospace; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: #16110e; --paper: #221a15; --ink: #f4ede1; --soft: #d2c6b8; --muted: #9d9184; --line: rgba(255,255,255,.12); --card: #221a15; --nav-bg: rgba(22,17,14,.9); } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--ui); overflow-x: hidden; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-family: var(--disp); font-weight: 400; line-height: .95; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left, 0px)); }
+.bar { background: var(--ink); color: var(--bg); text-align: center; font: 500 13px/1.5 var(--ui); padding: 8px 14px; }
+.bar a { font-weight: 700; }
+header.nav { position: sticky; top: 0; z-index: 30; background: var(--nav-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+.logo { display: flex; align-items: center; gap: 8px; text-decoration: none; font: 400 26px/1 var(--disp); letter-spacing: -.01em; }
+.logo i { width: 14px; height: 14px; border-radius: 50%; background: var(--pin); box-shadow: inset -3px -3px 0 rgba(0,0,0,.2); }
+.nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; font: 500 15px var(--ui); }
+.nav ul a { text-decoration: none; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: var(--ink); color: var(--bg) !important; text-decoration: none; font: 700 15px var(--ui); border: 2px solid var(--ink); transition: transform .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--ink) !important; }
+@media (max-width: 820px) { .nav ul { display: none; } }
+.logo { white-space: nowrap; }
+@media (max-width: 480px) { .logo { font-size: 22px; } .nav .btn .long { display: none; } }
+.hero { position: relative; padding: 46px 0 76px; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 46px; align-items: center; }
+.quote { display: inline-block; background: #fff; color: #1c1714; padding: 8px 14px; border-radius: 12px; font: 500 14px var(--ui); box-shadow: 0 6px 18px rgba(0,0,0,.12); transform: rotate(-1.5deg); }
+.quote small { color: #8a7f74; }
+.hero h1 { font-size: clamp(60px, 9.5vw, 120px); margin: 18px 0 8px; }
+.hero h1 span { color: var(--orange); }
+.hand { font: 600 30px/1.1 var(--hand); color: var(--pin); }
+.lead { font-size: 19px; color: var(--soft); max-width: 31em; margin: 14px 0 24px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.board { position: relative; aspect-ratio: 1; max-width: 520px; width: 100%; justify-self: center; }
+.pol { position: absolute; margin: 0; background: #fff; padding: 9px 9px 30px; box-shadow: 0 18px 40px rgba(40,20,10,.28); }
+.pol img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pol figcaption { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font: 600 20px var(--hand); color: #1c1714; }
+.pol::before { content: ""; position: absolute; left: 50%; top: -9px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff6b5f, #d8322b 55%, #8f1a15); box-shadow: 0 4px 6px rgba(0,0,0,.35); z-index: 2; }
+.b1 { left: 0; top: 4%; width: 60%; aspect-ratio: .95; transform: rotate(-4deg); z-index: 2; }
+.b2 { right: 0; top: 0; width: 44%; aspect-ratio: .9; transform: rotate(5deg); }
+.b3 { right: 6%; bottom: 0; width: 50%; aspect-ratio: 1; transform: rotate(-2deg); z-index: 3; }
+@media (max-width: 820px) { .hero .wrap { grid-template-columns: 1fr; } .board { order: -1; max-width: 400px; margin-top: 10px; } }
+.strip { background: var(--brick); color: #fff; }
+.strip .wrap { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 16px; padding-bottom: 16px; }
+.strip p { margin: 0; font-weight: 500; } .strip b { font: 400 22px var(--disp); margin-right: 10px; }
+.strip .btn { background: #fff; color: var(--brick) !important; border-color: #fff; }
+section { padding: 84px 0; }
+.sh { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+.sh h2 { font-size: clamp(46px, 7vw, 84px); }
+.sh p { max-width: 30em; color: var(--soft); margin: 0; }
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 20px; }
+.ticket { position: relative; background: #fbf8f1; color: #1c1714; padding: 26px 22px 22px; font: 400 14px/1.55 var(--mono); box-shadow: 0 12px 28px rgba(40,20,10,.16); }
+.ticket:nth-child(3n+1) { transform: rotate(-1.4deg); } .ticket:nth-child(3n+2) { transform: rotate(1deg); } .ticket:nth-child(3n) { transform: rotate(-.5deg); }
+.ticket::before { content: ""; position: absolute; left: 50%; top: -8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff6b5f, #d8322b 55%, #8f1a15); box-shadow: 0 3px 5px rgba(0,0,0,.3); }
+.ticket::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: linear-gradient(-45deg, transparent 6px, #fbf8f1 0) 0 0 / 12px 8px, linear-gradient(45deg, transparent 6px, #fbf8f1 0) 0 0 / 12px 8px; }
+.ticket .no { color: #8a7f74; font-size: 12px; border-bottom: 1px dashed #bbb; padding-bottom: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+.ticket h3 { font: 400 30px/1 var(--disp); margin: 4px 0 8px; }
+.ticket h3.or { color: var(--orange); }
+.ticket p { margin: 0; }
+.ticket .n { margin-top: 10px; border-top: 1px dashed #bbb; padding-top: 8px; color: #8a7f74; font-size: 12.5px; }
+@media (max-width: 900px) { .notes { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .notes { grid-template-columns: 1fr; } }
+.note { font-size: 13px; color: var(--muted); margin-top: 26px; } .note b { color: var(--pin); }
+.story { background: #2a1a14; color: #efe4d6; position: relative; overflow: hidden; }
+.story::before { content: ""; position: absolute; inset: 0; opacity: .14; background-image: linear-gradient(#000 2px, transparent 2px), linear-gradient(90deg, #000 2px, transparent 2px); background-size: 64px 26px, 64px 52px; }
+.story .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: center; position: relative; }
+.story h2 { color: #fff; font-size: clamp(46px, 7vw, 84px); margin-bottom: 18px; }
+.story p { font-size: 18px; }
+.story .hand { color: #ffb35c; }
+.story img { width: 100%; border-radius: 10px; display: block; transform: rotate(-2deg); box-shadow: 0 20px 50px rgba(0,0,0,.5); border: 8px solid #fff; border-bottom-width: 30px; }
+@media (max-width: 820px) { .story .wrap { grid-template-columns: 1fr; } }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gal img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; display: block; }
+@media (max-width: 700px) { .gal { grid-template-columns: 1fr 1fr; } }
+.visit .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+.visit h2 { font-size: clamp(46px, 7vw, 84px); }
+.status { display: inline-flex; align-items: center; gap: 8px; font: 700 14px var(--ui); padding: 7px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); margin-top: 6px; }
+.status i { width: 10px; height: 10px; border-radius: 50%; background: #aaa; } .status.open i { background: #2fae6a; box-shadow: 0 0 0 4px rgba(47,174,106,.2); }
+.hours { width: 100%; border-collapse: collapse; margin: 18px 0; background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+.hours td { padding: 9px 16px; border-bottom: 1px solid var(--line); } .hours tr:last-child td { border: 0; }
+.hours td:last-child { text-align: right; } .hours tr.today td { font-weight: 700; color: var(--pin); }
+.map { border: 0; width: 100%; height: 420px; border-radius: 24px; background: var(--card); }
+@media (max-width: 820px) { .visit .wrap { grid-template-columns: 1fr; } }
+footer { padding: 40px 0 110px; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+.wa { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 50; display: flex; align-items: center; gap: 8px; background: #1f9d55; color: #fff; text-decoration: none; font: 700 15px var(--ui); padding: 13px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+.redo { position: absolute; right: 18px; top: 14px; z-index: 5; font: 500 13px var(--ui); background: var(--card); border: 1px solid var(--line); color: var(--soft); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+#fx { position: fixed; inset: 0; z-index: 100; cursor: pointer; }
+.skip { position: fixed; z-index: 101; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); color: rgba(255,230,200,.55); font: 500 12px var(--ui); letter-spacing: .2em; text-transform: uppercase; pointer-events: none; }
+.hero .wrap > * { transition: opacity .8s .1s, transform .8s .1s; }
+body.pre .hero .wrap > * { opacity: 0; transform: translateY(30px); }
+</style>
+</head>
+<body>
+<div class="bar"><b>Design proposal</b> for Pinned Coffee · not the official website<br>Made by <a href="https://5hitcake.github.io/JanOberle/">Jota Labs</a></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><i></i>Pinned Coffee</a>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#story">Our story</a></li><li><a href="#photos">Photos</a></li></ul>
+  <a class="btn" href="#visit"><span class="long">Find the </span>Window</a>
+</div></header>
+
+<main>
+<section class="hero" id="top">
+  <button class="redo" id="redo" type="button">↻ intro</button>
+  <div class="wrap">
+    <div>
+      <span class="quote">“Melbourne’s best new tiny cafe is in a laneway you’ve never heard of” <small>· What’s On Melbourne</small></span>
+      <h1>A tiny window in <span>Rankins Lane.</span></h1>
+      <div class="hand">Pin us on your notes 📌</div>
+      <p class="lead">Lion Tamers, Einspanners and Mont Blancs, batch brew and the classics, served through a little timber window in one of Melbourne's quietest laneways. Open daily, 8am to 3pm.</p>
+      <div class="cta"><a class="btn" href="#menu">What to order →</a><a class="btn ghost" href="#visit">Find us</a></div>
+    </div>
+    <div class="board">
+      <figure class="pol b1"><img src="img/shopfront.webp" alt="The Pinned Coffee window bar in Rankins Lane" width="800" height="713"><figcaption>the window</figcaption></figure>
+      <figure class="pol b2"><img src="img/sign.webp" alt="Pinned Coffee light box sign on a brick wall" width="800" height="792"><figcaption>look up</figcaption></figure>
+      <figure class="pol b3"><img src="img/cups.webp" alt="Lion Tamer and Einspanner drinks with order tickets" width="725" height="800"><figcaption>today's orders</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="wrap"><p><b>Open daily</b>8am – 3pm · GF 2, Rankins Lane, Melbourne CBD</p><a class="btn" href="#visit">Directions</a></div></div>
+
+<section id="menu"><div class="wrap">
+  <div class="sh"><h2>Pin these on your notes</h2><p>The drinks people queue in the laneway for, plus a few sweet things to go with them.</p></div>
+  <div class="notes">
+    <div class="ticket"><div class="no"><span>ORDER #01</span><span>SIGNATURE</span></div><h3 class="or">Lion Tamer</h3><p>Double ristretto, orange syrup and spiced orange cream, finished with fresh orange zest.</p><div class="n">Notes: the one everyone asks about</div></div>
+    <div class="ticket"><div class="no"><span>ORDER #02</span><span>SIGNATURE</span></div><h3>Einspanner</h3><p>Coffee under a thick cap of sweet cream, with a crumble of chocolate cookie on top.</p><div class="n">Notes: iced, takeaway</div></div>
+    <div class="ticket"><div class="no"><span>ORDER #03</span><span>SIGNATURE</span></div><h3>Mont Blanc</h3><p>A creamy, layered coffee for a slow afternoon in the lane.</p><div class="n">Notes: ask what's on today</div></div>
+    <div class="ticket"><div class="no"><span>ORDER #04</span><span>COFFEE</span></div><h3>Batch brew</h3><p>Quick, clean and delicious. Grab one on the way to work.</p><div class="n">Notes: from 8am</div></div>
+    <div class="ticket"><div class="no"><span>ORDER #05</span><span>CLASSICS</span></div><h3>The classics</h3><p>Latte, flat white, cappuccino, espresso, long black. Pulled on a La Marzocco.</p><div class="n">Notes: latte art included</div></div>
+    <div class="ticket"><div class="no"><span>ORDER #06</span><span>SWEET</span></div><h3>Something sweet</h3><p>Shio pan, Basque cheesecake and pastries from May Bakes in Richmond.</p><div class="n">Notes: until sold out</div></div>
+  </div>
+  <p class="note"><b>Demo</b> · Drinks from your posts and press. Your full menu and prices would come straight from you.</p>
+</div></section>
+
+<section class="story" id="story"><div class="wrap">
+  <img src="img/beginning.webp" alt="The Pinned Coffee counter under construction, captioned The beginning" loading="lazy">
+  <div>
+    <span class="hand">the beginning</span>
+    <h2>Small window, big notes</h2>
+    <p>Pinned opened in mid-2026 in Rankins Lane, the same little laneway as Brother Baba Budan and Manchester Press. Just a timber counter, a La Marzocco, a stack of brown cups and a window onto the lane.</p>
+    <p>Since then, people have been finding their way down the lane and pinning it on their notes. Thank you so much for all your support and patience!</p>
+  </div>
+</div></section>
+
+<section id="photos"><div class="wrap">
+  <div class="sh"><h2>From the lane</h2><p>Photos from @pinned.coffee · new posts could appear here automatically.</p></div>
+  <div class="gal">
+    <img src="img/eispanner.webp" alt="Einspanner with its menu card" loading="lazy">
+    <img src="img/machine.webp" alt="La Marzocco and cup stacks in front of the brick laneway" loading="lazy">
+    <img src="img/cups.webp" alt="Drinks lined up with order tickets" loading="lazy">
+    <img src="img/sign.webp" alt="Pinned Coffee sign" loading="lazy">
+    <img src="img/shopfront.webp" alt="The window bar" loading="lazy">
+    <img src="img/beginning.webp" alt="The beginning" loading="lazy">
+  </div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+  <div>
+    <h2>Find the window</h2>
+    <p style="margin:14px 0 6px">GF 2, Rankins Lane, Melbourne VIC 3000<br>Off Little Bourke Street, between Elizabeth and Queen.</p>
+    <span class="status" id="status"><i></i><span>…</span></span>
+    <table class="hours" id="hours"></table>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rankins+Lane+Melbourne+VIC+3000" target="_blank" rel="noopener">Directions →</a>
+  </div>
+  <iframe class="map" title="Map: Rankins Lane, Melbourne" loading="lazy" src="https://www.google.com/maps?q=Rankins+Lane,+Melbourne+VIC+3000&amp;output=embed"></iframe>
+</div></section>
+</main>
+
+<footer><div class="wrap">Pinned Coffee · GF 2, Rankins Lane, Melbourne · <a href="https://www.instagram.com/pinned.coffee/" target="_blank" rel="noopener">@pinned.coffee</a><br>Website proposal by <a href="https://5hitcake.github.io/JanOberle/">Jota Labs</a> · not affiliated with the café</div></footer>
+<a class="wa" href="https://wa.me/5491130331893?text=Hi%20Jan%2C%20about%20the%20Pinned%20Coffee%20website%20proposal" target="_blank" rel="noopener">💬 Like it? Let's talk</a>
+
+<script>
+(() => {
+  const d = [8, 15], H = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map((n) => [n, d]);
+  const fmt = (h) => { const hh = Math.floor(h), m = Math.round((h - hh) * 60); return (hh % 12 || 12) + (m ? ":" + String(m).padStart(2, "0") : "") + (hh < 12 ? "am" : "pm"); };
+  let now; try { const p = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Melbourne", weekday: "long", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()); const g = (t) => p.find((x) => x.type === t).value; now = { d: g("weekday"), t: +g("hour") + g("minute") / 60 }; } catch (e) { now = null; }
+  document.getElementById("hours").innerHTML = H.map(([n, h]) => `<tr${now && now.d === n ? ' class="today"' : ""}><td>${n}</td><td>${fmt(h[0])} – ${fmt(h[1])}</td></tr>`).join("");
+  const st = document.getElementById("status");
+  if (now) { const open = now.t >= d[0] && now.t < d[1]; st.classList.toggle("open", open); st.lastElementChild.textContent = open ? "Window's open · until 3pm" : "Closed right now · opens 8am"; } else st.lastElementChild.textContent = "Open daily 8am – 3pm";
+
+  /* ---------- Intro ---------- */
+  let job = null;
+  const cl = (v) => Math.max(0, Math.min(1, v)), rnd = (a, b) => a + Math.random() * (b - a);
+  const eio = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2), eo = (k) => 1 - Math.pow(1 - k, 3), ei = (k) => k * k * k;
+  const back = (k) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+  function stop() { if (!job) return; job.dead = true; const { c, sk } = job; job = null; document.body.classList.remove("pre"); c.remove(); sk.remove(); }
+  async function intro() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    stop(); document.body.classList.add("pre"); scrollTo(0, 0);
+    const c = document.createElement("canvas"); c.id = "fx"; const sk = document.createElement("div"); sk.className = "skip"; sk.textContent = "tap to skip";
+    document.body.append(c, sk); const me = (job = { c, sk, dead: false }); c.addEventListener("click", stop);
+    await Promise.race([Promise.all([document.fonts.load('60px "Bagel Fat One"'), document.fonts.load('600 30px "Caveat"'), document.fonts.load('14px "Space Mono"')]), new Promise((r) => setTimeout(r, 1600))]).catch(() => {});
+    if (me.dead) return;
+    const w = innerWidth, h = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    c.width = w * dpr; c.height = h * dpr; c.style.width = w + "px"; c.style.height = h + "px";
+    const x = c.getContext("2d");
+    const cx = w / 2, cy = h / 2;
+    // brick wall, pre-rendered
+    const wall = document.createElement("canvas"); wall.width = w * dpr; wall.height = h * dpr; const b = wall.getContext("2d"); b.scale(dpr, dpr);
+    b.fillStyle = "#2a1913"; b.fillRect(0, 0, w, h); const bw = 58, bh = 24;
+    for (let r = 0; r * bh < h + bh; r++) for (let i = -1; i * bw < w + bw; i++) { const l = i * bw + (r % 2 ? bw / 2 : 0); const v = rnd(-14, 14); b.fillStyle = `rgb(${120 + v},${52 + v * .5},${38 + v * .4})`; b.fillRect(l + 2, r * bh + 2, bw - 4, bh - 4); b.fillStyle = "rgba(0,0,0,.12)"; b.fillRect(l + 2, r * bh + bh - 7, bw - 4, 5); }
+    const vg = b.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.75)"); b.fillStyle = vg; b.fillRect(0, 0, w, h);
+    // window geometry
+    const WW = Math.min(w * .82, 440), WH = WW * .56, wx = cx - WW / 2, wy = cy - WH * .9;
+    function windowBar(open) {
+      // timber frame
+      x.fillStyle = "#a8622c"; x.fillRect(wx - 14, wy - 18, WW + 28, WH + 36);
+      const g = x.createLinearGradient(0, wy, 0, wy + WH); g.addColorStop(0, "#ffd27a"); g.addColorStop(1, "#d9772b"); x.fillStyle = g; x.fillRect(wx, wy, WW, WH);
+      // inside: shelves, machine, cups
+      x.fillStyle = "rgba(90,40,15,.35)"; x.fillRect(wx + WW * .05, wy + WH * .2, WW * .9, 4); x.fillRect(wx + WW * .05, wy + WH * .38, WW * .9, 4);
+      x.fillStyle = "#6c6f73"; x.fillRect(wx + WW * .28, wy + WH * .5, WW * .3, WH * .26); x.fillStyle = "#3a3c3f"; x.fillRect(wx + WW * .3, wy + WH * .55, WW * .26, WH * .06);
+      x.fillStyle = "#5a3220"; for (let i = 0; i < 3; i++) x.fillRect(wx + WW * (.64 + i * .06), wy + WH * (.45 - i * .03), WW * .045, WH * (.3 + i * .03));
+      x.fillStyle = "#2d2a28"; x.beginPath(); x.ellipse(wx + WW * .17, wy + WH * .66, WW * .045, WH * .13, 0, 0, 7); x.fill();
+      // counter
+      x.fillStyle = "#c27a3c"; x.fillRect(wx - 14, wy + WH * .78, WW + 28, WH * .22 + 18); x.fillStyle = "#e09a55"; x.fillRect(wx - 18, wy + WH * .76, WW + 36, 8);
+      // glow spill
+      const sp = x.createRadialGradient(cx, wy + WH, 0, cx, wy + WH, WW * 1.1); sp.addColorStop(0, `rgba(255,190,100,${.35 * open})`); sp.addColorStop(1, "rgba(255,190,100,0)"); x.fillStyle = sp; x.fillRect(0, 0, w, h);
+      // shutter
+      const shH = WH * (1 - eio(open)); if (shH > 1) { x.save(); x.beginPath(); x.rect(wx, wy, WW, shH); x.clip(); x.fillStyle = "#7d8186"; x.fillRect(wx, wy, WW, shH); x.fillStyle = "#5d6065"; for (let yy = wy + shH - 2; yy > wy - 20; yy -= 13) x.fillRect(wx, yy, WW, 3); x.fillStyle = "#4a4d52"; x.fillRect(wx, wy + shH - 8, WW, 8); x.restore(); }
+    }
+    const orders = [["1x Lion Tamer", "Takeaway", "Notes: extra zest"], ["1x Einspanner", "Dine in", "Notes: iced"], ["1x Mont Blanc", "Takeaway", "Notes: -"], ["1x Batch brew", "Takeaway", "Notes: 8:01am"], ["1x Flat white", "Dine in", "Notes: latte art"]];
+    const RW = Math.min(w * .36, 170), RH = RW * .78;
+    const spots = w < 640 ? [[.24, .74], [.76, .7], [.2, .9], [.8, .9], [.5, .97]] : [[.13, .3], [.87, .28], [.12, .76], [.88, .76], [.5, .92]];
+    const recs = orders.map((o, i) => ({ o, t: 1.25 + i * .2, tx: spots[i][0] * w, ty: spots[i][1] * h, r: rnd(-.35, .35), sx: cx + rnd(-WW * .3, WW * .3), sy: wy + WH * .6 }));
+    function receipt(R, px, py, rot, s) {
+      x.save(); x.translate(px, py); x.rotate(rot); x.scale(s, s); x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 14; x.shadowOffsetY = 6; x.fillStyle = "#fbf8f1"; x.fillRect(-RW / 2, -RH / 2, RW, RH); x.shadowColor = "transparent";
+      x.fillStyle = "#1c1714"; x.textAlign = "left"; x.textBaseline = "top"; const fs = RW * .085; x.font = `${fs}px "Space Mono", monospace`;
+      x.fillText("Order No: " + (51 + recs.indexOf(R)), -RW / 2 + RW * .08, -RH / 2 + RH * .1); x.fillStyle = "#999"; x.fillRect(-RW / 2 + RW * .08, -RH / 2 + RH * .27, RW * .84, 1);
+      x.fillStyle = "#1c1714"; x.font = `bold ${fs * 1.08}px "Space Mono", monospace`; x.fillText(R.o[0], -RW / 2 + RW * .08, -RH / 2 + RH * .34); x.font = `${fs}px "Space Mono", monospace`;
+      x.fillText(R.o[1], -RW / 2 + RW * .08, -RH / 2 + RH * .53); x.fillText(R.o[2], -RW / 2 + RW * .08, -RH / 2 + RH * .7); x.restore();
+    }
+    function pin(px, py, s, a) { if (s <= 0) return; x.save(); x.globalAlpha = a == null ? 1 : a; x.translate(px, py); x.scale(s, s); x.fillStyle = "rgba(0,0,0,.35)"; x.beginPath(); x.ellipse(5, 8, 11, 6, 0, 0, 7); x.fill(); const g = x.createRadialGradient(-4, -4, 1, 0, 0, 13); g.addColorStop(0, "#ff7a6e"); g.addColorStop(.6, "#d8322b"); g.addColorStop(1, "#8f1a15"); x.fillStyle = g; x.beginPath(); x.arc(0, 0, 12, 0, 7); x.fill(); x.fillStyle = "rgba(255,255,255,.6)"; x.beginPath(); x.arc(-4, -4, 3.5, 0, 7); x.fill(); x.restore(); }
+    const CW = Math.min(w * .84, 430), CH = CW * .72;
+    let last = performance.now(); const T0 = last;
+    const frame = (now) => { if (me.dead) return; const t = (now - T0) / 1000; last = now;
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const zk = eio(cl((t - 5.25) / .75)); if (zk > 0) document.body.classList.remove("pre");
+      let sh = 0; [recs.map((r) => r.t + .55), [3.32]].flat().forEach((tp) => { if (t > tp && t < tp + .18) sh = Math.max(sh, (1 - (t - tp) / .18) * (tp > 3 ? 8 : 3)); });
+      x.save(); x.translate(rnd(-sh, sh), rnd(-sh, sh));
+      x.drawImage(wall, 0, 0, w, h);
+      windowBar(cl((t - .3) / .85));
+      // receipts fly + pin
+      recs.forEach((R) => { const k = cl((t - R.t) / .55); if (k <= 0) return; const e = eo(k), arc = Math.sin(k * Math.PI) * -h * .18;
+        const px = R.sx + (R.tx - R.sx) * e, py = R.sy + (R.ty - R.sy) * e + arc, rot = R.r + (1 - e) * 6, s = .35 + .65 * e;
+        receipt(R, px, py, rot, s); const pk = cl((t - R.t - .5) / .18); if (pk > 0) pin(px + Math.sin(R.r) * RH * .5, py - Math.cos(R.r) * RH * .5, 2.2 - 1.2 * eo(pk), pk); });
+      // big card swings in
+      const ck = cl((t - 2.6) / .75);
+      if (ck > 0) { const sw = Math.sin((t - 2.6) * 9) * .5 * Math.exp(-(t - 2.6) * 3.2) * (t < 3.32 ? 1 : 0), drop = (1 - eo(ck)) * -h * .8;
+        const pcx = cx, pcy = cy - CH * .1 + drop, z = 1 + zk * Math.max(w / CW, h / CH) * 1.6;
+        x.save(); x.translate(pcx, pcy - CH / 2); x.rotate(sw); x.scale(z, z); x.translate(0, CH / 2);
+        x.shadowColor = "rgba(0,0,0,.55)"; x.shadowBlur = 30; x.shadowOffsetY = 14; x.fillStyle = "#f4ede1"; x.fillRect(-CW / 2, -CH / 2, CW, CH); x.shadowColor = "transparent";
+        x.strokeStyle = "rgba(28,23,20,.08)"; x.lineWidth = 1; for (let yy = -CH / 2 + CH * .16; yy < CH / 2; yy += CH * .11) { x.beginPath(); x.moveTo(-CW / 2 + 14, yy); x.lineTo(CW / 2 - 14, yy); x.stroke(); }
+        const lk = cl((t - 3.45) / .45), fs = CW * .2;
+        if (lk > 0) { x.save(); const s = back(lk); x.rotate(Math.sin(t * 7) * .03 * (1 - cl((t - 3.9) / .4))); x.scale(s, s); x.fillStyle = "#1c1714"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `${fs}px "Bagel Fat One", sans-serif`; x.fillText("Pinned", 0, -CH * .14); x.fillText("Coffee", 0, CH * .12); x.restore(); }
+        const tk = cl((t - 3.95) / .45); if (tk > 0) { x.save(); x.beginPath(); x.rect(-CW / 2, CH * .25, CW * tk, CH * .25); x.clip(); x.fillStyle = "#d8322b"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `600 ${CW * .085}px Caveat, cursive`; x.fillText("pin us on your notes", 0, CH * .33); x.restore(); }
+        const ik = cl((t - 4.25) / .35); if (ik > 0) { x.globalAlpha = ik; x.fillStyle = "#8a7f74"; x.textAlign = "center"; x.font = `${CW * .036}px "Space Mono", monospace`; x.fillText("GF 2, RANKINS LANE · DAILY 8–3", 0, CH * .43); x.globalAlpha = 1; }
+        const pk = cl((t - 3.2) / .14); if (pk > 0) pin(0, -CH / 2 + 18, (2.6 - 1.4 * eo(pk)) * 1.1, pk);
+        x.restore(); }
+      x.restore();
+      if (zk > 0) { x.globalCompositeOperation = "destination-out"; x.fillStyle = `rgba(0,0,0,${cl((zk - .45) / .55)})`; x.fillRect(0, 0, w, h); x.globalCompositeOperation = "source-over"; }
+      if (t >= 6.0) return stop();
+      requestAnimationFrame(frame); };
+    requestAnimationFrame(frame);
+  }
+  addEventListener("keydown", (e) => e.key === "Escape" && stop());
+  document.getElementById("redo").addEventListener("click", intro);
+  intro();
+})();
+</script>
+</body>
+</html>
