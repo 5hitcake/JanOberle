@@ -244,13 +244,18 @@ body.pre .hero .wrap > * { opacity: 0; transform: translateY(30px); }
       x.fillStyle = `rgba(80,30,35,${.12 * fall})`; x.beginPath(); x.ellipse(cx, by + 8, B * .58 * (.6 + .4 * fall), 10, 0, 0, 7); x.fill();
       // cake rises out of the open box
       const rise = eo(cl((t - 2.05) / .6)), cakeH = B * .55, cakeW = B * .78, cTop = top - rise * cakeH * .95;
-      if (rise > 0) { x.save(); x.beginPath(); x.rect(0, 0, w, top + 2); x.clip();
-        x.fillStyle = "#c9cbd0"; x.beginPath(); x.ellipse(cx, cTop + cakeH, cakeW * .62, cakeW * .1, 0, 0, 7); x.fill();
-        x.fillStyle = "#fffdf7"; x.beginPath(); x.moveTo(cx - cakeW / 2, cTop + cakeH); x.quadraticCurveTo(cx - cakeW * .55, cTop + cakeH * .15, cx, cTop + cakeH * .02); x.quadraticCurveTo(cx + cakeW * .55, cTop + cakeH * .15, cx + cakeW / 2, cTop + cakeH); x.closePath(); x.fill();
-        x.strokeStyle = "rgba(200,180,150,.55)"; x.lineWidth = 2; for (let i = 1; i < 7; i++) { const yy = cTop + cakeH * (.12 + i * .13), ww = cakeW * (.28 + i * .035); x.beginPath(); for (let k = 0; k <= 30; k++) { const xx = cx - ww + (k / 30) * ww * 2; const y2 = yy + Math.sin(k * 1.3 + i) * 3; k ? x.lineTo(xx, y2) : x.moveTo(xx, y2); } x.stroke(); }
+      const ce = cakeW * .13;
+      if (rise > 0) { x.save(); x.beginPath(); x.rect(0, 0, w, top + 2); x.clip(); const L0 = cx - cakeW / 2, R0 = cx + cakeW / 2, yT = cTop + ce, yB = cTop + cakeH;
+        x.fillStyle = "#c9cbd0"; x.beginPath(); x.ellipse(cx, yB, cakeW * .62, ce * 1.25, 0, 0, 7); x.fill();
+        const sg = x.createLinearGradient(L0, 0, R0, 0); sg.addColorStop(0, "#efe6d6"); sg.addColorStop(.35, "#fffdf7"); sg.addColorStop(1, "#e8dcc8");
+        x.fillStyle = sg; x.beginPath(); x.moveTo(L0, yT); x.lineTo(L0, yB); x.ellipse(cx, yB, cakeW / 2, ce, 0, Math.PI, 0, true); x.lineTo(R0, yT); x.closePath(); x.fill();
+        x.strokeStyle = "rgba(190,165,130,.5)"; x.lineWidth = 2; for (let j = 1; j < 6; j++) { const yy = yT + (yB - yT) * j / 6; x.beginPath(); for (let k = 0; k <= 40; k++) { const u = k / 40 * 2 - 1, xx = cx + u * cakeW / 2, y2 = yy + ce * Math.sqrt(1 - u * u) + Math.sin(k * 1.4 + j * 2) * 2.5; k ? x.lineTo(xx, y2) : x.moveTo(xx, y2); } x.stroke(); }
+        x.fillStyle = "#fffaf0"; x.beginPath(); x.ellipse(cx, yT, cakeW / 2, ce, 0, 0, 7); x.fill();
+        x.strokeStyle = "rgba(190,165,130,.45)"; for (let j = 1; j <= 3; j++) { x.beginPath(); x.ellipse(cx, yT, cakeW / 2 * j / 3.4, ce * j / 3.4, 0, 0, 7); x.stroke(); }
+        x.fillStyle = "#fffdf7"; x.beginPath(); x.ellipse(cx, yT - B * .02, B * .075, B * .045, 0, 0, 7); x.fill(); x.strokeStyle = "rgba(190,165,130,.5)"; x.stroke();
         x.restore(); }
       // strawberry drops onto the cake
-      const sb = cl((t - 2.6) / .5); if (sb > 0) { const sy = cTop - (1 - bounce(sb)) * h * .5, r = B * .07; x.fillStyle = "#c8102e"; x.beginPath(); x.moveTo(cx, sy + r * 1.1); x.bezierCurveTo(cx - r * 1.4, sy + r * .2, cx - r, sy - r, cx, sy - r * .8); x.bezierCurveTo(cx + r, sy - r, cx + r * 1.4, sy + r * .2, cx, sy + r * 1.1); x.fill();
+      const sb = cl((t - 2.6) / .5); if (sb > 0) { const r = B * .07, sy = cTop + ce - B * .05 - r * .9 - (1 - bounce(sb)) * h * .5; x.fillStyle = "#c8102e"; x.beginPath(); x.moveTo(cx, sy + r * 1.1); x.bezierCurveTo(cx - r * 1.4, sy + r * .2, cx - r, sy - r, cx, sy - r * .8); x.bezierCurveTo(cx + r, sy - r, cx + r * 1.4, sy + r * .2, cx, sy + r * 1.1); x.fill();
         x.fillStyle = "#2f7d32"; for (let i = -2; i <= 2; i++) { x.beginPath(); x.ellipse(cx + i * r * .3, sy - r * .85, r * .38, r * .13, i * .5, 0, 7); x.fill(); } x.fillStyle = "#ffd9a0"; for (let i = 0; i < 6; i++) { x.fillRect(cx + Math.cos(i * 2) * r * .55, sy + Math.sin(i * 3) * r * .4, 2, 3); } }
       // box front
       x.fillStyle = "#fff"; x.fillRect(cx - B / 2, top, B, BH); x.fillStyle = "rgba(0,0,0,.05)"; x.fillRect(cx - B / 2, top, B, BH * .08);
