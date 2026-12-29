@@ -86,6 +86,10 @@ section { padding: 84px 0; }
 .wait { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; background: var(--blush); border-radius: 20px; padding: 18px 20px; }
 .wait input { flex: 1 1 220px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); font: 400 15px var(--ui); background: #fff; color: var(--ink); }
 @media (max-width: 900px) { .links .grid { grid-template-columns: 1fr 1fr; } }
+.how .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.how .it { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+.how .it span { font-size: 26px; } .how .it h3 { font-size: 25px; margin: 6px 0; } .how .it p { margin: 0; color: var(--soft); font-size: 15px; }
+@media (max-width: 900px) { .how .grid { grid-template-columns: 1fr 1fr; } } @media (max-width: 520px) { .how .grid { grid-template-columns: 1fr; } }
 .visit .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
 .visit h2 { font-size: clamp(40px, 5.6vw, 66px); }
 .status { display: inline-flex; align-items: center; gap: 8px; font: 700 14px var(--ui); padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); margin-top: 10px; }
@@ -135,7 +139,7 @@ body.pre .hero .wrap > * { opacity: 0; transform: translateY(30px); }
 <div class="alert" id="alert"><div class="wrap"><p><b>Summer break</b>Closed 25 Dec – 26 Jan · back on Wednesday 27 January</p><a class="btn ghost" href="#visit">Hours</a></div></div>
 
 <section id="counter"><div class="wrap">
-  <div class="sh"><h2>On the <em>counter</em></h2><p>The bakes change every month. Here's a taste of what's come out of the oven lately.</p></div>
+  <div class="sh"><h2>On the <em>counter</em></h2><p>All vegan, small batch, and the bakes change every month. Here's a taste of what's come out of the oven lately.</p></div>
   <div class="two">
     <div class="feat"><img src="img/scrolls.webp" alt="Trays of cinnamon scrolls topped with cream and crumble" loading="lazy"><div class="in"><h3>Cinnamon scrolls</h3><p>Soft, sticky and crowned with cream and crumble. The ones everybody queues for.</p></div></div>
     <div class="feat"><img src="img/boxes.webp" alt="White ard cake boxes tied with red ribbons" loading="lazy"><div class="in"><h3>Cakes to take home</h3><p>Tied up in red ribbon, ready for birthdays, dinners and Tuesdays.</p></div></div>
@@ -169,6 +173,18 @@ body.pre .hero .wrap > * { opacity: 0; transform: translateY(30px); }
   </div>
   <div class="wait"><b style="flex:1 1 100%">Custom cakes · books are closed right now. Join the waitlist and be first to know when they open.</b><input type="email" placeholder="your@email.com" aria-label="Email (demo)"><a class="btn" href="#order" onclick="return false">Join the waitlist</a></div>
   <p class="note"><b>Demo</b> · Loyalty, gift card and waitlist would connect to your existing Square setup.</p>
+</div></section>
+
+<section class="how" id="how" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2>How it <em>works</em></h2><p>Small batch, baked by a few hands. When it's gone, it's gone.</p></div>
+  <div class="grid">
+    <div class="it"><span>☕</span><h3>Wednesday – Friday</h3><p>Coffee window and a small menu from 6:30am. Grab and go, or linger outside.</p></div>
+    <div class="it"><span>🚪</span><h3>Saturday &amp; Sunday</h3><p>Walk in through the door and see the full spread of bakes on the antique table. We'll call your name at the coffee window.</p></div>
+    <div class="it"><span>🌱</span><h3>All vegan</h3><p>Every bake and drink is vegan. If honey is used, we say so. Dairy milk is there for regular coffees; niche drinks always run on oat.</p></div>
+    <div class="it"><span>🥐</span><h3>Until sold out</h3><p>Everything is small batch. If something's missing, it's noted on the menu by the counter.</p></div>
+    <div class="it"><span>🌾</span><h3>Allergens</h3><p>Always ask us. Gluten-free bakes aren't certified coeliac-friendly, as we bake in a kitchen with flour.</p></div>
+    <div class="it"><span>🐾</span><h3>Pets welcome</h3><p>Outdoor seating, and all the pets are welcome. We love love love them.</p></div>
+  </div>
 </div></section>
 
 <section class="visit" id="visit"><div class="wrap">
